@@ -1,5 +1,4 @@
 // ค่าที่สมมติไว้ใน PRD หัวข้อ 12 รวมไว้ที่เดียว แก้ที่นี่แล้วมีผลทั้งแอป
-export const DAYS_MIN = 2; // A1
 export const DAYS_MAX = 30; // A1
 export const DEPART_AT = { เช้า: 480, บ่าย: 780, ค่ำ: 1140 }; // A3 นาทีจากเที่ยงคืน
 export const RETURN_BY = { เช้า: 600, บ่าย: 900, ค่ำ: 1200 }; // A3

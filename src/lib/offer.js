@@ -2,6 +2,7 @@
 import { OFFER_COUNT, OVER_BUDGET_PERCENT } from '../config.js';
 import { destinationCost } from './cost.js';
 import { destinationDaysLeft } from './legs.js';
+import { tripDays } from './time.js';
 
 const withinLimit = (total, budget) => total * 100 <= budget * OVER_BUDGET_PERCENT;
 
@@ -66,7 +67,7 @@ export function nextOffer(list, { show, seen }, q, rnd = Math.random) {
 export function advice(destinations, q) {
   const all = destinations.filter(d => inScope(d, q)).map(d => evaluate(d, q));
   const tips = [];
-  if (all.some(x => x.left < 1)) tips.push('เพิ่มวัน หรือเปลี่ยนเวลาออกและกลับ');
+  if (all.some(x => x.left < 1)) tips.push(tripDays(q) > 1 ? 'เพิ่มวัน หรือเปลี่ยนเวลาออกและกลับ' : 'เพิ่มวัน'); // วันเดียวเหลือ 0 วันเสมอตาม L5
   if (!q.area && all.some(x => x.left >= 1 && x.total !== null && !withinLimit(x.total, q.budget))) tips.push('เพิ่มงบ');
   if (q.scope) tips.push('เปลี่ยนภาคหรือประเทศ');
   return tips;

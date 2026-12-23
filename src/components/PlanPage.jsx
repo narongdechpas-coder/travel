@@ -75,7 +75,7 @@ function Overview({ plan, dest, n, change, openTab, setPlan, today }) {
       </div>
       {[['reserve', 'ที่สำรอง'], ['skip', 'ข้ามไว้']].map(([s, label]) => listed(s).length > 0 &&
         <p className="note" key={s}>{label}: {listed(s).map(t => `${dest.places[t.place].name} (${s === 'reserve' ? `${reserveText(t)}, ` : ''}วันที่ ${t.day + 1})`).join(', ')} เอากลับได้ที่ปุ่ม "แก้แผน" ของวันนั้น</p>)}
-      <Hotels {...{ plan, dest, change, today }} nights={n - 1} />
+      {n > 1 && <Hotels {...{ plan, dest, change, today }} nights={n - 1} />}
       <h2>เตรียมก่อนไป</h2>
       {dest.pack.map(t => <label className="check" key={t}><input type="checkbox" checked={plan.packed.includes(t)}
         onChange={() => setPlan({ ...plan, packed: plan.packed.includes(t) ? plan.packed.filter(x => x !== t) : [...plan.packed, t] })} />{t}</label>)}

@@ -105,6 +105,7 @@ describe('S1 S2 การเสนอที่เที่ยว', () => {
   });
   test('คำแนะนำบอกเฉพาะสิ่งที่ช่วยได้', () => {
     expect(advice(DEST, { ...Q, budget: 1000 })).toEqual(['เพิ่มงบ']);
+    expect(advice(DEST, { ...Q, endDate: Q.startDate })).toEqual(['เพิ่มวัน']);
     expect(advice(DEST, { ...Q, endDate: '2027-02-13', area: 'ญี่ปุ่น', scope: 'abroad' })).toEqual(['เพิ่มวัน หรือเปลี่ยนเวลาออกและกลับ', 'เปลี่ยนภาคหรือประเทศ']);
   });
   test('กรอกผิดบอกจุดที่ผิด', () => {
@@ -113,7 +114,8 @@ describe('S1 S2 การเสนอที่เที่ยว', () => {
     expect(validateForm({ ...f, budget: 'สี่หมื่น' }, DEST)).toHaveProperty('budget');
     expect(validateForm({ ...f, budget: '0' }, DEST)).toHaveProperty('budget');
     expect(validateForm({ ...f, endDate: '2027-02-10' }, DEST).dates).toMatch('วันกลับอยู่ก่อนวันไป');
-    expect(validateForm({ ...f, endDate: '2027-02-12' }, DEST)).toHaveProperty('dates');
+    expect(validateForm({ ...f, endDate: f.startDate, departSlot: 'เช้า', returnSlot: 'ค่ำ' }, DEST)).toEqual({}); // วันเดียวกันได้
+    expect(validateForm({ ...f, endDate: f.startDate, departSlot: 'ค่ำ', returnSlot: 'เช้า' }, DEST)).toHaveProperty('dates');
     expect(validateForm({ ...f, endDate: '2027-03-13' }, DEST)).toEqual({}); // 30 วัน
     expect(validateForm({ ...f, endDate: '2027-03-14' }, DEST)).toHaveProperty('dates');
     expect(validateForm({ ...f, area: 'ญี่ปุ่น', city: 'ลอนดอน' }, DEST)).toHaveProperty('city');

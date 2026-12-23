@@ -50,13 +50,13 @@ export default function FormPage({ form, setForm, destinations, planName, onSear
           <div><label htmlFor="start">วันไป</label>
             <input id="start" type="date" value={form.startDate} aria-invalid={!!dateError} aria-describedby="dates-note" onChange={e => set({ startDate: e.target.value })} /></div>
           <div><label htmlFor="end">วันกลับ</label>
-            <input id="end" type="date" value={form.endDate} aria-invalid={!!dateError} aria-describedby="dates-note" onChange={e => set({ endDate: e.target.value })} /></div>
+            <input id="end" type="date" min={form.startDate || undefined} value={form.endDate} aria-invalid={!!dateError} aria-describedby="dates-note" onChange={e => set({ endDate: e.target.value })} /></div>
           <div><label htmlFor="dep">ออกตอน</label>
             <select id="dep" value={form.departSlot} onChange={e => set({ departSlot: e.target.value })}>{SLOTS.map(s => <option key={s}>{s}</option>)}</select></div>
           <div><label htmlFor="ret">กลับถึงตอน</label>
             <select id="ret" value={form.returnSlot} onChange={e => set({ returnSlot: e.target.value })}>{SLOTS.map(s => <option key={s}>{s}</option>)}</select></div>
         </div>
-        <p id="dates-note" className={dateError ? 'err' : 'note'} aria-live="polite">{dateError || (n > 0 ? `รวม ${n} วัน ${n - 1} คืน` : '')}</p>
+        <p id="dates-note" className={dateError ? 'err' : 'note'} aria-live="polite">{dateError || (n > 0 ? n === 1 ? 'ไปกลับวันเดียว' : `รวม ${n} วัน ${n - 1} คืน` : '')}</p>
       </div>
 
       <div>
