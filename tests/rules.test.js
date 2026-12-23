@@ -4,7 +4,7 @@ import { calcCost, destinationCost } from '../src/lib/cost.js';
 import { calcLegs, daysLeft } from '../src/lib/legs.js';
 import { advice, candidates, firstOffer, isOffered, nextOffer } from '../src/lib/offer.js';
 import { buildDay } from '../src/lib/route.js';
-import { dayPlan, makePlan, moveItem, restoreItem, setTicket, skipItem } from '../src/lib/plan.js';
+import { dayPlan, isClosed, makePlan, moveItem, restoreItem, setTicket, skipItem } from '../src/lib/plan.js';
 import { pickHotels, sampleHotels } from '../src/lib/hotels.js';
 import { dayRouteUrl, navigateUrl } from '../src/lib/maps.js';
 import { clock, parseClock, todayIndex, tripDays } from '../src/lib/time.js';
@@ -187,6 +187,31 @@ describe('S3 แผนรายวัน', () => {
   test('ตั๋วหลังเที่ยงคืนนับเป็นวันถัดไป', () => {
     const L = calcLegs(by('คานาซาวะ'), Q, false, { g0: parseClock('18:00'), g1: parseClock('06:00') });
     expect([clock(L[0].arrive), clock(L[1].depart), L[1].conflict]).toEqual(['02:00 (+1 วัน)', '06:00 (+1 วัน)', false]);
+  });
+});
+
+describe('เลี่ยงวันปิด', () => {
+  const placeOf = (d, t) => d.places[t.place];
+  test('ข้อความ "ปิดวันจันทร์" มี closedDays ตรงกัน และปิดบางร้านไม่ถูกกัน', () => {
+    for (const p of DEST.flatMap(d => d.places)) expect(p.closedDays).toEqual(p.closed === 'ปิดวันจันทร์' ? [1] : undefined);
+  });
+  test('ทุกที่ เริ่มทริปได้ทั้ง 7 วัน ไม่มีแผนไหนวางตรงวันปิด', () => {
+    let reserved = 0;
+    for (const d of DEST) for (let s = 8; s <= 14; s++) for (const len of [1, 2, 3, 4]) {
+      const iso = n => `2027-02-${String(n).padStart(2, '0')}`;
+      const p = makePlan(d, { ...Q, startDate: iso(s), endDate: iso(s + len) });
+      for (const t of p.items) {
+        if (t.status === 'in') expect(isClosed(p, placeOf(d, t), t.day)).toBe(false);
+        else if (t.reason === 'closed') { reserved++; expect(placeOf(d, t).closedDays).toBeDefined(); }
+      }
+    }
+    expect(reserved).toBeGreaterThan(0);
+  });
+  test('ย้ายไปตรงวันปิด เตือนแต่ไม่ห้าม', () => {
+    const d = by('ไถจง'), p = makePlan(d, Q), i = d.places.findIndex(x => x.closedDays); // จันทร์ 15 ก.พ. = วันที่ 4
+    const v = dayPlan(moveItem(p, i, 3 - p.items[i].day), d, 3);
+    expect(v.places).toContain(d.places[i]);
+    expect(v.problems.join()).toMatch('ปิดวันจันทร์');
   });
 });
 

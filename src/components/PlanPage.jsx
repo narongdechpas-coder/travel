@@ -4,11 +4,12 @@ import { addDays, clock, duration, fullDate, longDate, money, parseClock, shortD
 import { destinationCost } from '../lib/cost.js';
 import { calcLegs } from '../lib/legs.js';
 import { pickHotels, sampleHotels } from '../lib/hotels.js';
-import { dayPlan, moveItem, restoreItem, setTicket, skipItem } from '../lib/plan.js';
+import { dayPlan, isClosed, moveItem, restoreItem, setTicket, skipItem } from '../lib/plan.js';
 import { BUS_URL, dayRouteUrl, eatNearUrl, navigateUrl, transitUrl } from '../lib/maps.js';
 import Pic from './Pic.jsx';
 import { PlaceInfo } from './PlaceInfo.jsx';
 
+const reserveText = t => (t.reason === 'closed' ? 'ตรงวันปิด' : 'เวลาไม่พอ');
 const Out = ({ href, className = '', children }) => <a className={`btn ${className}`} href={href} target="_blank" rel="noopener">{children}</a>;
 
 export default function PlanPage({ plan, setPlan, dest, tab, setTab, today }) {
@@ -64,7 +65,7 @@ function Overview({ plan, dest, n, change, openTab, setPlan, today }) {
   return (
     <>
       {(problemDays.length > 0 || legConflict) && <p className="err" role="alert">
-        {[problemDays.length > 0 && `วันที่ ${problemDays.map(d => d + 1).join(', ')} เวลาไม่พอ`, legConflict && 'มีตั๋วที่ออกก่อนขาก่อนหน้าถึง'].filter(Boolean).join(' และ')}</p>}
+        {[problemDays.length > 0 && `วันที่ ${problemDays.map(d => d + 1).join(', ')} มีเวลาไม่พอหรือตรงวันปิด`, legConflict && 'มีตั๋วที่ออกก่อนขาก่อนหน้าถึง'].filter(Boolean).join(' และ')}</p>}
       <h2>แต่ละวัน</h2>
       <div className="days">
         {[...Array(n).keys()].map(d => {
@@ -72,8 +73,8 @@ function Overview({ plan, dest, n, change, openTab, setPlan, today }) {
           return <button key={d} onClick={() => openTab(d)}><b>วันที่ {d + 1}</b><span>{text || 'วันว่าง'}</span></button>;
         })}
       </div>
-      {[['reserve', 'ที่สำรอง (เวลาไม่พอ)'], ['skip', 'ข้ามไว้']].map(([s, label]) => listed(s).length > 0 &&
-        <p className="note" key={s}>{label}: {listed(s).map(t => `${dest.places[t.place].name} (วันที่ ${t.day + 1})`).join(', ')} เอากลับได้ที่ปุ่ม "แก้แผน" ของวันนั้น</p>)}
+      {[['reserve', 'ที่สำรอง'], ['skip', 'ข้ามไว้']].map(([s, label]) => listed(s).length > 0 &&
+        <p className="note" key={s}>{label}: {listed(s).map(t => `${dest.places[t.place].name} (${s === 'reserve' ? `${reserveText(t)}, ` : ''}วันที่ ${t.day + 1})`).join(', ')} เอากลับได้ที่ปุ่ม "แก้แผน" ของวันนั้น</p>)}
       <Hotels {...{ plan, dest, change, today }} nights={n - 1} />
       <h2>เตรียมก่อนไป</h2>
       {dest.pack.map(t => <label className="check" key={t}><input type="checkbox" checked={plan.packed.includes(t)}
@@ -129,7 +130,7 @@ function Day({ plan, dest, d, n, change, editing, setEditing, isToday }) {
         return (
           <article className={`place ${on ? '' : 'off'}`} key={t.place}>
             <Pic kind={p.pic} />
-            {on ? <PlaceInfo place={p} /> : <div><h3>{p.name}</h3><p className="hot">{t.status === 'reserve' ? 'ที่สำรอง เวลาไม่พอ' : 'ข้ามแล้ว'}</p></div>}
+            {on ? <PlaceInfo place={p}>{isClosed(plan, p, d) && <p className="err">วันที่จัดไว้ตรงกับวันปิด</p>}</PlaceInfo> : <div><h3>{p.name}</h3><p className="hot">{t.status === 'reserve' ? `ที่สำรอง ${reserveText(t)}` : 'ข้ามแล้ว'}</p></div>}
             <div className="acts">
               {on && <><Out className="go" href={navigateUrl(p.name)}>นำทาง</Out><Out href={eatNearUrl(p.name)}>หาของกินใกล้ที่นี่</Out></>}
               {editing && on && <>

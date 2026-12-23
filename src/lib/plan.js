@@ -1,5 +1,5 @@
 // สร้างและแก้แผน ทุกฟังก์ชันคืนแผนใหม่ ไม่แก้ของเดิม
-import { tripDays } from './time.js';
+import { addDays, tripDays, weekday, weekdayName } from './time.js';
 import { calcLegs } from './legs.js';
 import { buildDay, dayWindow, dayProblems } from './route.js';
 
@@ -8,15 +8,21 @@ export const PLAN_VERSION = 1;
 const itemsOf = (plan, dest, d) => plan.items.filter(t => t.day === d && t.status === 'in')
   .sort((a, b) => (dest.places[a.place].openFrom ?? 0) - (dest.places[b.place].openFrom ?? 0) || a.place - b.place);
 
+// วันปิด: closedDays คือวันที่ปิดทั้งแห่ง (0 = อาทิตย์) ปิดแค่บางร้านหรือไม่พบข้อมูลจะไม่มีค่านี้ จึงไม่กัน
+export const isClosed = (plan, place, d) => !!place.closedDays?.includes(weekday(addDays(plan.query.startDate, d)));
+
 export function dayPlan(plan, dest, d) {
   const q = plan.query, n = tripDays(q), items = itemsOf(plan, dest, d), places = items.map(t => dest.places[t.place]);
   const w = dayWindow(d, calcLegs(dest, q, false, plan.tickets).at(-1).arrive,
     (n - 1) * 1440 + calcLegs(dest, q, true, plan.tickets)[0].depart, places.some(p => p.nightMarket));
   const day = buildDay(places, { start: w.start });
-  return { items, places, day, window: w, problems: dayProblems(day, items.length, w) };
+  const closed = places.filter(p => isClosed(plan, p, d))
+    .map(p => `${p.name} ปิดวัน${weekdayName(weekday(addDays(q.startDate, d)))} ย้ายไปวันอื่นหรือข้าม`);
+  const timing = dayProblems(day, items.length, w);
+  return { items, places, day, window: w, timing, problems: [...closed, ...timing] };
 }
 
-// วางลงวันที่เวลาพอ เริ่มจากวันกลางทริปที่ว่างสุด ใส่ไม่ลงเป็นที่สำรอง
+// วางลงวันที่เวลาพอและไม่ตรงวันปิด เริ่มจากวันกลางทริปที่ว่างสุด ใส่ไม่ลงเป็นที่สำรอง
 export function makePlan(dest, query) {
   const n = tripDays(query), middle = [...Array(n).keys()].slice(1, -1);
   const plan = { version: PLAN_VERSION, destId: dest.id, query, items: [], tickets: {}, hotel: null, packed: [] };
@@ -29,7 +35,11 @@ export function makePlan(dest, query) {
     const item = { place: i, day: order[0], status: 'in' };
     plan.items.push(item);
     if (!order.some(d => { item.day = d; return !dayPlan(plan, dest, d).problems.length; }))
-      Object.assign(item, { day: order[0], status: 'reserve' });
+{
+      // เวลาพอบางวันแต่วันนั้นปิด = สำรองเพราะวันปิด
+      const closed = order.some(d => { item.day = d; return !dayPlan(plan, dest, d).timing.length; });
+      Object.assign(item, { day: order[0], status: 'reserve', reason: closed ? 'closed' : 'time' });
+    }
   });
   plan.items.sort((a, b) => a.place - b.place);
   return plan;

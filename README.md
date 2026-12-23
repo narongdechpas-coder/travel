@@ -26,7 +26,7 @@
 | `src/lib/cost.js` | L2 งบ |
 | `src/lib/legs.js` | L4, L5 เวลาเดินทางและวันเที่ยวที่เหลือ |
 | `src/lib/route.js` | L6, L7, L8 ตารางของวันและมื้อเที่ยง |
-| `src/lib/plan.js` | สร้าง ย้าย ข้าม และใส่เวลาตั๋ว |
+| `src/lib/plan.js` | สร้าง ย้าย ข้าม ใส่เวลาตั๋ว และเลี่ยงวันปิด |
 | `src/lib/hotels.js` | L9 ที่พัก 3 แห่ง |
 | `src/data/destinations.json` | ข้อมูลสมมติ 41 ที่เที่ยว |
 

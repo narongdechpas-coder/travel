@@ -8,7 +8,9 @@ export const dayDiff = (from, to) => Math.round((utc(to) - utc(from)) / DAY);
 export const tripDays = q => (q.startDate && q.endDate ? dayDiff(q.startDate, q.endDate) + 1 : NaN);
 export const addDays = (s, n) => new Date(utc(s) + n * DAY).toISOString().slice(0, 10);
 export const shortDate = s => { const d = new Date(utc(s)); return `${d.getUTCDate()} ${MO[d.getUTCMonth()]}`; };
-export const longDate = s => `${WD[new Date(utc(s)).getUTCDay()]} ${shortDate(s)}`;
+export const weekday = s => new Date(utc(s)).getUTCDay(); // 0 = อาทิตย์
+export const weekdayName = i => WD[i];
+export const longDate = s => `${WD[weekday(s)]} ${shortDate(s)}`;
 export const fullDate = s => `${shortDate(s)} ${s.slice(0, 4)}`;
 
 const p2 = n => String(n).padStart(2, '0');
