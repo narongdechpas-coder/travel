@@ -1,0 +1,195 @@
+import { useEffect, useRef, useState } from 'react';
+import { ROOM_TYPES, DATA_SOURCE, PEOPLE_PER_ROOM } from '../config.js';
+import { addDays, clock, duration, fullDate, longDate, money, parseClock, shortDate, todayIndex, tripDays } from '../lib/time.js';
+import { destinationCost } from '../lib/cost.js';
+import { calcLegs } from '../lib/legs.js';
+import { pickHotels, sampleHotels } from '../lib/hotels.js';
+import { dayPlan, moveItem, restoreItem, setTicket, skipItem } from '../lib/plan.js';
+import { BUS_URL, dayRouteUrl, eatNearUrl, navigateUrl, transitUrl } from '../lib/maps.js';
+import Pic from './Pic.jsx';
+import { PlaceInfo } from './PlaceInfo.jsx';
+
+const Out = ({ href, className = '', children }) => <a className={`btn ${className}`} href={href} target="_blank" rel="noopener">{children}</a>;
+
+export default function PlanPage({ plan, setPlan, dest, tab, setTab, today }) {
+  const q = plan.query, n = tripDays(q), now = todayIndex(q, today);
+  const [editing, setEditing] = useState(false);
+  const [undo, setUndo] = useState(null); // { plan, text } ย้อนได้ 1 ครั้ง
+  const tabs = useRef();
+  const cost = destinationCost(dest, q, plan.hotel?.pricePerNight);
+  const diff = cost.total === null ? null : q.budget - cost.total;
+
+  useEffect(() => { // เลื่อนแท็บที่เลือกให้เห็น
+    const el = tabs.current.querySelector('[aria-selected=true]');
+    tabs.current.scrollLeft = el.offsetLeft - (tabs.current.clientWidth - el.clientWidth) / 2;
+  }, [tab]);
+
+  const change = (next, text) => { setUndo({ plan, text }); setPlan(next); };
+  const openTab = d => {
+    setTab(d); setEditing(false); setUndo(null);
+    const y = tabs.current.offsetTop; // แท็บค้างบนจออยู่ ให้กลับไปต้นเนื้อหาของแท็บใหม่
+    requestAnimationFrame(() => { if (window.scrollY > y) window.scrollTo(0, y); });
+  };
+
+  return (
+    <section>
+      <h1>{dest.name} {n} วัน</h1>
+      <p>{cost.total === null ? <span className="hot">งบยังไม่ครบ ขาด{cost.missing.join(' ')}</span>
+        : <>ราว {money(cost.total)} บาทต่อคน {diff < 0 ? <span className="hot">เกิน {money(-diff)}</span> : `เหลือ ${money(diff)}`}</>}</p>
+      <p className="note">{longDate(q.startDate)} ถึง {longDate(q.endDate)} ประมาณการ ที่มา: {DATA_SOURCE}</p>
+
+      <div className="tabs" role="tablist" aria-label="วันของทริป" ref={tabs}>
+        {[-1, ...Array(n).keys()].map(d => (
+          <button key={d} role="tab" id={`tab${d}`} aria-controls="tabpanel" aria-selected={tab === d} onClick={() => openTab(d)}>
+            {d < 0 ? 'ภาพรวม' : `วันที่ ${d + 1}`}<small>{d < 0 ? `${n} วัน` : d === now ? 'วันนี้' : shortDate(addDays(q.startDate, d))}</small>
+          </button>))}
+      </div>
+
+      <div role="tabpanel" id="tabpanel" aria-labelledby={`tab${tab}`}>
+        {tab < 0
+          ? <Overview {...{ plan, dest, n, change, openTab, setPlan, today }} />
+          : <Day key={tab} {...{ plan, dest, n, change, editing, setEditing }} d={tab} isToday={tab === now} />}
+      </div>
+
+      {undo && <div className="toast" role="status"><span>{undo.text}</span>
+        <button onClick={() => { setPlan(undo.plan); setUndo(null); }}>ย้อนกลับ</button></div>}
+    </section>
+  );
+}
+
+function Overview({ plan, dest, n, change, openTab, setPlan, today }) {
+  const listed = s => plan.items.filter(t => t.status === s);
+  const problemDays = [...Array(n).keys()].filter(d => dayPlan(plan, dest, d).problems.length);
+  const legConflict = [false, true].some(r => calcLegs(dest, plan.query, r, plan.tickets).some(l => l.conflict));
+  return (
+    <>
+      {(problemDays.length > 0 || legConflict) && <p className="err" role="alert">
+        {[problemDays.length > 0 && `วันที่ ${problemDays.map(d => d + 1).join(', ')} เวลาไม่พอ`, legConflict && 'มีตั๋วที่ออกก่อนขาก่อนหน้าถึง'].filter(Boolean).join(' และ')}</p>}
+      <h2>แต่ละวัน</h2>
+      <div className="days">
+        {[...Array(n).keys()].map(d => {
+          const text = [d === 0 && 'เดินทางไป', ...dayPlan(plan, dest, d).places.map(p => p.name), d === n - 1 && 'เดินทางกลับ'].filter(Boolean).join(', ');
+          return <button key={d} onClick={() => openTab(d)}><b>วันที่ {d + 1}</b><span>{text || 'วันว่าง'}</span></button>;
+        })}
+      </div>
+      {[['reserve', 'ที่สำรอง (เวลาไม่พอ)'], ['skip', 'ข้ามไว้']].map(([s, label]) => listed(s).length > 0 &&
+        <p className="note" key={s}>{label}: {listed(s).map(t => `${dest.places[t.place].name} (วันที่ ${t.day + 1})`).join(', ')} เอากลับได้ที่ปุ่ม "แก้แผน" ของวันนั้น</p>)}
+      <Hotels {...{ plan, dest, change, today }} nights={n - 1} />
+      <h2>เตรียมก่อนไป</h2>
+      {dest.pack.map(t => <label className="check" key={t}><input type="checkbox" checked={plan.packed.includes(t)}
+        onChange={() => setPlan({ ...plan, packed: plan.packed.includes(t) ? plan.packed.filter(x => x !== t) : [...plan.packed, t] })} />{t}</label>)}
+    </>
+  );
+}
+
+function Hotels({ plan, dest, change, nights, today }) {
+  const q = plan.query, unit = q.people === 1 && q.roomType === ROOM_TYPES[2] ? 'เตียง' : 'ห้อง';
+  const inPlan = plan.items.filter(t => t.status === 'in').map(t => dest.places[t.place]);
+  const picks = pickHotels(sampleHotels(dest, q), inPlan, dest.legs.at(-1));
+  const chosen = plan.hotel;
+  // แก้แผนแล้วที่พักที่เลือกไว้อาจหลุดจาก 3 แห่ง ให้ยังเห็นอยู่
+  const list = chosen && !picks.some(h => h.id === chosen.id) ? [chosen, ...picks] : picks;
+  return (
+    <>
+      <h2>ที่พัก</h2>
+      <p className="note">{nights} คืน {q.people === 1 ? q.roomType : `${Math.ceil(q.people / PEOPLE_PER_ROOM)} ห้อง`} ราคาต่อ{unit}ต่อคืน (ข้อมูลสมมติ)</p>
+      {list.map(h => {
+        const on = chosen?.id === h.id;
+        return (
+          <article className={`hotel ${on ? 'on' : ''}`} key={h.id}>
+            <h3>{h.reason}</h3><p>{h.detail}</p>
+            <p><b>{money(on ? chosen.pricePerNight : h.pricePerNight)}</b> <span>{h.name}</span> <small>คะแนน {h.score.toFixed(1)}</small></p>
+            {on && <p className="note">ใช้ราคาที่บันทึกเมื่อ {fullDate(chosen.pricedAt)}</p>}
+            <button aria-pressed={on} onClick={() => change({ ...plan, hotel: on ? null
+              : { id: h.id, name: h.name, reason: h.reason, detail: h.detail, score: h.score, pricePerNight: h.pricePerNight, pricedAt: today } }, 'คิดงบใหม่แล้ว')}>
+              {on ? 'เอาออกจากแผน' : 'ใช้ที่นี่ในแผน'}</button>
+          </article>);
+      })}
+    </>
+  );
+}
+
+function Day({ plan, dest, d, n, change, editing, setEditing, isToday }) {
+  const { items, places, day, problems } = dayPlan(plan, dest, d);
+  const legs = r => calcLegs(dest, plan.query, r, plan.tickets);
+  const out = plan.items.filter(t => t.day === d && t.status !== 'in');
+  const home = plan.hotel?.name ?? 'ที่พักในเมือง';
+  const shown = editing ? [...items, ...out] : items;
+  const legList = (r) => legs(r).map(l => <Leg key={l.key} leg={l} isReturn={r} editing={editing}
+    onTicket={m => change(setTicket(plan, l.key, m), m === null ? 'กลับไปใช้เวลาประมาณการ' : 'คิดเวลาใหม่แล้ว')} />);
+  return (
+    <>
+      <div className="dayhead"><h2>วันที่ {d + 1} {longDate(addDays(plan.query.startDate, d))}</h2>
+        <button aria-pressed={editing} onClick={() => setEditing(!editing)}>{editing ? 'เสร็จแล้ว' : 'แก้แผน'}</button></div>
+      {d === 0 && legList(false)}
+      {day && <Timeline {...{ day, home, problems }} href={dayRouteUrl(places.map(p => p.name), isToday)} />}
+      {!shown.length && d > 0 && d < n - 1 && <p className="empty">วันว่าง ย้ายสถานที่จากวันอื่นมาใส่ได้ที่ปุ่ม "แก้แผน" ของวันนั้น</p>}
+      {shown.map(t => {
+        const p = dest.places[t.place], on = t.status === 'in';
+        return (
+          <article className={`place ${on ? '' : 'off'}`} key={t.place}>
+            <Pic kind={p.pic} />
+            {on ? <PlaceInfo place={p} /> : <div><h3>{p.name}</h3><p className="hot">{t.status === 'reserve' ? 'ที่สำรอง เวลาไม่พอ' : 'ข้ามแล้ว'}</p></div>}
+            <div className="acts">
+              {on && <><Out className="go" href={navigateUrl(p.name)}>นำทาง</Out><Out href={eatNearUrl(p.name)}>หาของกินใกล้ที่นี่</Out></>}
+              {editing && on && <>
+                {d > 0 && <button onClick={() => change(moveItem(plan, t.place, -1), `ย้ายไปวันที่ ${d}`)}>ย้ายไปวันก่อน</button>}
+                {d < n - 1 && <button onClick={() => change(moveItem(plan, t.place, 1), `ย้ายไปวันที่ ${d + 2}`)}>ย้ายไปวันถัดไป</button>}
+                <button onClick={() => change(skipItem(plan, t.place), 'ข้ามแล้ว')}>ข้าม</button></>}
+              {editing && !on && <button onClick={() => change(restoreItem(plan, t.place), 'เอากลับมาแล้ว')}>เอากลับมา</button>}
+            </div>
+          </article>);
+      })}
+      {d === n - 1 && legList(true)}
+    </>
+  );
+}
+
+function Timeline({ day, home, problems, href }) {
+  return (
+    <div className="route">
+      <h3>เส้นทางวันนี้</h3>
+      <ol>
+        {day.stops.map((s, i) => {
+          const next = day.stops[i + 1], free = s.depart - (s.lunch?.to ?? s.end);
+          return (
+            <li key={i} className={s.home ? 'home' : ''}>
+              <b>{s.home ? home : s.place.name}</b>
+              {s.place && <small>อยู่ {clock(s.arrive)} ถึง {clock(s.end)}{s.eatHere && ' กินมื้อเที่ยงที่นี่'}</small>}
+              {s.lunch && <p className="hot">{clock(s.lunch.from)} &gt; {clock(s.lunch.to)} พักกินข้าว</p>}
+              {free >= 30 && <small>เวลาว่างก่อนออก {duration(free)}</small>}
+              {next && <p><b>{clock(s.depart)} &gt; {clock(next.arrive)}</b> เดินทาง {duration(s.drive)}</p>}
+            </li>);
+        })}
+      </ol>
+      <p className="note">เวลาเดินทางคิดจากการขับรถ (ประมาณการ)</p>
+      {problems.map(t => <p className="err" key={t} role="alert">{t}</p>)}
+      <Out href={href}>เปิดเส้นทางวันนี้ใน Google Maps</Out>
+    </div>
+  );
+}
+
+function Leg({ leg: l, isReturn, editing, onTicket }) {
+  const value = l.hasTicket ? clock(l.depart).slice(0, 5) : '';
+  const commit = e => { if (e.target.value !== value) onTicket(e.target.value ? parseClock(e.target.value) : null); };
+  return (
+    <div className="leg">
+      {l.wait !== null && !l.conflict && <p className="gap">เผื่อเปลี่ยนรถ {duration(l.wait)}</p>}
+      <h3>{isReturn && 'ขากลับ: '}{l.label}</h3>
+      <div className="times">
+        <div><small>ออก</small><b>{clock(l.depart)}</b><span>{l.from}</span></div>
+        <i>{duration(l.min)}</i>
+        <div><small>ถึง</small><b>{clock(l.arrive)}</b><span>{l.to}</span></div>
+      </div>
+      {l.conflict && <p className="err" role="alert">ตั๋วนี้ออกก่อนขาก่อนหน้าถึง {duration(-l.wait)} แก้เวลาออก</p>}
+      <p className="note">{l.hasTicket ? 'คิดจากเวลาออกตามตั๋วที่กรอก' : 'เวลาประมาณการ ได้ตั๋วแล้วกด "แก้แผน" ใส่เวลาจริง'}</p>
+      {l.mode === 'van' && <p className="hot">จุดขึ้นรถตู้เปลี่ยนได้ โทรเช็กก่อนไป</p>}
+      {editing && <div className="ticket"><label htmlFor={`t-${l.key}`}>เวลาออกตามตั๋วจริง</label>
+        <input id={`t-${l.key}`} key={value} type="time" defaultValue={value} onBlur={commit} />
+        {l.hasTicket && <button onClick={() => onTicket(null)}>ลบ</button>}</div>}
+      <div className="acts"><Out href={navigateUrl(l.from)}>ไปจุดขึ้น</Out>
+        {l.mode === 'train' && <Out href={transitUrl(l.from, l.to)}>เช็กรอบล่าสุด</Out>}
+        {l.mode === 'bus' && <Out href={BUS_URL}>เช็กรอบล่าสุดที่ บขส.</Out>}</div>
+    </div>
+  );
+}
