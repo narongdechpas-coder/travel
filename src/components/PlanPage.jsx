@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { ROOM_TYPES, DATA_SOURCE, PEOPLE_PER_ROOM } from '../config.js';
+import { ROOM_TYPES, DATA_SOURCE, LIVE_NAME, LIVE_SOURCE, PEOPLE_PER_ROOM } from '../config.js';
 import { addDays, clock, duration, fullDate, longDate, money, parseClock, shortDate, todayIndex, tripDays } from '../lib/time.js';
 import { destinationCost } from '../lib/cost.js';
-import { calcLegs } from '../lib/legs.js';
+import { calcLegs, returnDay } from '../lib/legs.js';
 import { pickHotels, sampleHotels } from '../lib/hotels.js';
 import { dayPlan, isClosed, moveItem, restoreItem, setTicket, skipItem } from '../lib/plan.js';
 import { BUS_URL, dayRouteUrl, eatNearUrl, navigateUrl, transitUrl } from '../lib/maps.js';
+import { FlightPrice } from './Flight.jsx';
 import Pic from './Pic.jsx';
 import { PlaceInfo } from './PlaceInfo.jsx';
 
@@ -37,7 +38,8 @@ export default function PlanPage({ plan, setPlan, dest, tab, setTab, today }) {
       <h1>{dest.name} {n} วัน</h1>
       <p>{cost.total === null ? <span className="hot">งบยังไม่ครบ ขาด{cost.missing.join(' ')}</span>
         : <>ราว {money(cost.total)} บาทต่อคน {diff < 0 ? <span className="hot">เกิน {money(-diff)}</span> : `เหลือ ${money(diff)}`}</>}</p>
-      <p className="note">{longDate(q.startDate)} ถึง {longDate(q.endDate)} ประมาณการ ที่มา: {DATA_SOURCE}</p>
+      <p className="note">{longDate(q.startDate)} ถึง {longDate(q.endDate)}{plan.flight ? ` ${LIVE_NAME[dest.legs[0].mode]}จาก ${LIVE_SOURCE[dest.legs[0].mode].name} ส่วนอื่น` : ' '}ประมาณการ ที่มา: {dest.routeSource && `ค่ารถจาก ${dest.routeSource.name} นอกนั้น`}{DATA_SOURCE}</p>
+      {plan.flight && dest.legs.length > 1 && <p className="hot">งบนี้ยังไม่รวมค่า{dest.legs.slice(1).map(l => l.label).join(' และ')}จากสนามบิน</p>}
 
       <div className="tabs" role="tablist" aria-label="วันของทริป" ref={tabs}>
         {[-1, ...Array(n).keys()].map(d => (
@@ -59,6 +61,7 @@ export default function PlanPage({ plan, setPlan, dest, tab, setTab, today }) {
 }
 
 function Overview({ plan, dest, n, change, openTab, setPlan, today }) {
+  const backDay = returnDay(dest, plan.query, plan.tickets);
   const listed = s => plan.items.filter(t => t.status === s);
   const problemDays = [...Array(n).keys()].filter(d => dayPlan(plan, dest, d).problems.length);
   const legConflict = [false, true].some(r => calcLegs(dest, plan.query, r, plan.tickets).some(l => l.conflict));
@@ -69,7 +72,7 @@ function Overview({ plan, dest, n, change, openTab, setPlan, today }) {
       <h2>แต่ละวัน</h2>
       <div className="days">
         {[...Array(n).keys()].map(d => {
-          const text = [d === 0 && 'เดินทางไป', ...dayPlan(plan, dest, d).places.map(p => p.name), d === n - 1 && 'เดินทางกลับ'].filter(Boolean).join(', ');
+          const text = [d === 0 && 'เดินทางไป', ...dayPlan(plan, dest, d).places.map(p => p.name), d === backDay && 'เดินทางกลับ', d === n - 1 && backDay < d && 'ถึงกรุงเทพฯ'].filter(Boolean).join(', ');
           return <button key={d} onClick={() => openTab(d)}><b>วันที่ {d + 1}</b><span>{text || 'วันว่าง'}</span></button>;
         })}
       </div>
@@ -112,11 +115,13 @@ function Hotels({ plan, dest, change, nights, today }) {
 
 function Day({ plan, dest, d, n, change, editing, setEditing, isToday }) {
   const { items, places, day, problems } = dayPlan(plan, dest, d);
-  const legs = r => calcLegs(dest, plan.query, r, plan.tickets);
+  const backDay = returnDay(dest, plan.query, plan.tickets), shift = (n - 1 - backDay) * 1440;
+  // ขากลับแสดงในวันที่รถออก เวลาจึงนับจากวันนั้น
+  const legs = r => calcLegs(dest, plan.query, r, plan.tickets).map(l => (r ? { ...l, depart: l.depart + shift, arrive: l.arrive + shift } : l));
   const out = plan.items.filter(t => t.day === d && t.status !== 'in');
   const home = plan.hotel?.name ?? 'ที่พักในเมือง';
   const shown = editing ? [...items, ...out] : items;
-  const legList = (r) => legs(r).map(l => <Leg key={l.key} leg={l} isReturn={r} editing={editing}
+  const legList = (r) => legs(r).map(l => <Leg key={l.key} leg={l} flight={plan.flight} isReturn={r} editing={editing}
     onTicket={m => change(setTicket(plan, l.key, m), m === null ? 'กลับไปใช้เวลาประมาณการ' : 'คิดเวลาใหม่แล้ว')} />);
   return (
     <>
@@ -124,12 +129,12 @@ function Day({ plan, dest, d, n, change, editing, setEditing, isToday }) {
         <button aria-pressed={editing} onClick={() => setEditing(!editing)}>{editing ? 'เสร็จแล้ว' : 'แก้แผน'}</button></div>
       {d === 0 && legList(false)}
       {day && <Timeline {...{ day, home, problems }} href={dayRouteUrl(places.map(p => p.name), isToday)} />}
-      {!shown.length && d > 0 && d < n - 1 && <p className="empty">วันว่าง ย้ายสถานที่จากวันอื่นมาใส่ได้ที่ปุ่ม "แก้แผน" ของวันนั้น</p>}
+      {!shown.length && d > 0 && d < backDay && <p className="empty">วันว่าง ย้ายสถานที่จากวันอื่นมาใส่ได้ที่ปุ่ม "แก้แผน" ของวันนั้น</p>}
       {shown.map(t => {
         const p = dest.places[t.place], on = t.status === 'in';
         return (
           <article className={`place ${on ? '' : 'off'}`} key={t.place}>
-            <Pic kind={p.pic} />
+            <Pic kind={p.pic} place={p.name} />
             {on ? <PlaceInfo place={p}>{isClosed(plan, p, d) && <p className="err">วันที่จัดไว้ตรงกับวันปิด</p>}</PlaceInfo> : <div><h3>{p.name}</h3><p className="hot">{t.status === 'reserve' ? `ที่สำรอง ${reserveText(t)}` : 'ข้ามแล้ว'}</p></div>}
             <div className="acts">
               {on && <><Out className="go" href={navigateUrl(p.name)}>นำทาง</Out><Out href={eatNearUrl(p.name)}>หาของกินใกล้ที่นี่</Out></>}
@@ -141,7 +146,8 @@ function Day({ plan, dest, d, n, change, editing, setEditing, isToday }) {
             </div>
           </article>);
       })}
-      {d === n - 1 && legList(true)}
+      {d === backDay && legList(true)}
+      {d === n - 1 && backDay < d && <p className="empty">ถึงกรุงเทพฯ {clock(legs(true).at(-1).arrive - shift)} ขากลับออกตั้งแต่วันที่ {backDay + 1}</p>}
     </>
   );
 }
@@ -170,20 +176,23 @@ function Timeline({ day, home, problems, href }) {
   );
 }
 
-function Leg({ leg: l, isReturn, editing, onTicket }) {
+function Leg({ leg: l, flight, isReturn, editing, onTicket }) {
   const value = l.hasTicket ? clock(l.depart).slice(0, 5) : '';
   const commit = e => { if (e.target.value !== value) onTicket(e.target.value ? parseClock(e.target.value) : null); };
   return (
     <div className="leg">
       {l.wait !== null && !l.conflict && <p className="gap">เผื่อเปลี่ยนรถ {duration(l.wait)}</p>}
-      <h3>{isReturn && 'ขากลับ: '}{l.label}</h3>
+      <h3>{isReturn && 'ขากลับ: '}{l.label} {l.flight?.numbers.join(' + ')}</h3>
+      {l.flight && <p className="note">{l.flight.airline}{l.flight.stops > 0 && ` ต่อเครื่อง ${l.flight.stops} ครั้ง`}</p>}
+      {l.noFlight && <p className="hot">ยังไม่มี{LIVE_NAME[l.mode]}จริง เวลานี้เป็นประมาณการ</p>}
       <div className="times">
         <div><small>ออก</small><b>{clock(l.depart)}</b><span>{l.from}</span></div>
         <i>{duration(l.min)}</i>
         <div><small>ถึง</small><b>{clock(l.arrive)}</b><span>{l.to}</span></div>
       </div>
       {l.conflict && <p className="err" role="alert">ตั๋วนี้ออกก่อนขาก่อนหน้าถึง {duration(-l.wait)} แก้เวลาออก</p>}
-      <p className="note">{l.hasTicket ? 'คิดจากเวลาออกตามตั๋วที่กรอก' : 'เวลาประมาณการ ได้ตั๋วแล้วกด "แก้แผน" ใส่เวลาจริง'}</p>
+      <p className="note">{l.hasTicket ? 'คิดจากเวลาออกตามตั๋วที่กรอก' : l.flight ? `เวลาตาม${LIVE_NAME[l.mode]}ใน ${LIVE_SOURCE[l.mode].name} เช็กกับ${l.mode === 'air' ? 'สายการบิน' : 'การรถไฟฯ'}อีกครั้งก่อนเดินทาง` : 'เวลาประมาณการ ได้ตั๋วแล้วกด "แก้แผน" ใส่เวลาจริง'}</p>
+      {l.flight && !isReturn && <FlightPrice flight={flight} />}
       {l.mode === 'van' && <p className="hot">จุดขึ้นรถตู้เปลี่ยนได้ โทรเช็กก่อนไป</p>}
       {editing && <div className="ticket"><label htmlFor={`t-${l.key}`}>เวลาออกตามตั๋วจริง</label>
         <input id={`t-${l.key}`} key={value} type="time" defaultValue={value} onBlur={commit} />

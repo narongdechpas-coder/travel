@@ -5,6 +5,7 @@ import { todayISO, todayIndex } from './lib/time.js';
 import { parseBudget } from './lib/validate.js';
 import { candidates, firstOffer, nextOffer } from './lib/offer.js';
 import { makePlan } from './lib/plan.js';
+import { modesOf, withFlight, withMode } from './lib/routes.js';
 import { loadPlan, savePlan, loadForm, saveForm } from './lib/storage.js';
 import FormPage from './components/FormPage.jsx';
 import ComparePage from './components/ComparePage.jsx';
@@ -12,9 +13,12 @@ import PlanPage from './components/PlanPage.jsx';
 
 const EMPTY = {
   startDate: '', endDate: '', departSlot: 'เช้า', returnSlot: 'ค่ำ', budget: '', people: PEOPLE_DEFAULT,
-  roomType: ROOM_DEFAULT, styles: [], scope: '', area: '', city: '', origin: ORIGINS[0],
+  roomType: ROOM_DEFAULT, styles: [], mode: '', scope: '', area: '', city: '', origin: ORIGINS[0],
 };
 const byId = id => DESTINATIONS.find(d => d.id === id);
+// เลือกวิธีเดินทางไว้ ให้เหลือเฉพาะที่ที่ไปวิธีนั้นได้
+const poolFor = q => DESTINATIONS.filter(d => !q.mode || modesOf(d).includes(q.mode)).map(d => withMode(d, q.mode));
+const planDest = p => withFlight(withMode(byId(p.destId), p.mode), p.flight, p.query);
 
 export default function App() {
   const [today, setToday] = useState(todayISO);
@@ -50,7 +54,7 @@ export default function App() {
   // q คือเงื่อนไขที่ใช้ค้นจริง แยกจากฟอร์มที่กำลังพิมพ์
   const runSearch = q => {
     setQuery(q);
-    setOffer(q.city ? { show: [q.city], seen: [q.city], repeated: false } : firstOffer(candidates(DESTINATIONS, q), q));
+    setOffer(q.city ? { show: [q.city], seen: [q.city], repeated: false } : firstOffer(candidates(poolFor(q), q), q));
   };
   const search = () => {
     const city = form.area ? form.city.trim() : '';
@@ -61,8 +65,9 @@ export default function App() {
     setForm(f => ({ ...f, scope, area, city: '' }));
     runSearch({ ...query, scope, area, city: '' });
   };
-  const createPlan = dest => {
-    const p = makePlan(dest, query);
+  // dest มีวิธีเดินทางและเที่ยวบินที่เลือกอยู่แล้ว
+  const createPlan = (dest, flight) => {
+    const p = { ...makePlan(dest, query), mode: dest.mode, flight };
     setPlan(p);
     setTab(todayIndex(p.query, today));
     go('plan');
@@ -71,15 +76,15 @@ export default function App() {
   return (
     <>
       <header className="top"><div className="wrap"><b>ไปไหนดี</b>
-        <span>รุ่นทดลอง: ราคา เวลา ที่พัก รีวิว และวันปิดเป็นข้อมูลสมมติทั้งหมด</span></div></header>
+        <span>รุ่นทดลอง: เที่ยวบินจาก Kiwi.com รอบรถไฟไทยจาก 12Go ส่วนที่พัก รีวิว และวันปิดยังเป็นข้อมูลสมมติ</span></div></header>
       <main className="wrap">
         {saveFailed && <p className="err" role="alert">บันทึกแผนลงเครื่องไม่ได้ ปิดหน้านี้แล้วแผนจะหาย ลองปิดโหมดส่วนตัวของ browser</p>}
         {page === 'form' && <FormPage form={form} setForm={setForm} destinations={DESTINATIONS}
           planName={plan && byId(plan.destId).name} onSearch={search} onKeepPlan={() => go('plan')} />}
-        {page === 'compare' && query && <ComparePage query={query} offer={offer} destinations={DESTINATIONS}
-          onShuffle={() => setOffer(nextOffer(candidates(DESTINATIONS, query), offer, query))}
+        {page === 'compare' && query && <ComparePage key={JSON.stringify(query)} query={query} offer={offer} destinations={DESTINATIONS} pool={poolFor(query)}
+          onShuffle={() => setOffer(nextOffer(candidates(poolFor(query), query), offer, query))}
           onScope={changeScope} onEdit={() => go('form')} onPlan={createPlan} hasPlan={!!plan} />}
-        {page === 'plan' && plan && <PlanPage plan={plan} setPlan={setPlan} dest={byId(plan.destId)}
+        {page === 'plan' && plan && <PlanPage plan={plan} setPlan={setPlan} dest={planDest(plan)}
           tab={tab} setTab={setTab} today={today} />}
       </main>
       <nav className="menu" aria-label="เมนูหลัก">

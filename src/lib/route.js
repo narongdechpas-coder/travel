@@ -2,7 +2,7 @@
 import { DAY_START, DAY_END, DAY_END_NIGHT_MARKET, READY_AFTER_ARRIVE, BACK_BEFORE_RETURN, PLACES_PER_DAY, LUNCH } from '../config.js';
 import { clock } from './time.js';
 
-// เวลาขับรถระหว่างสถานที่ ประมาณจากระยะห่างที่พัก (ข้อมูลสมมติ) M2 เปลี่ยนเป็น Google Routes
+// เวลาขับรถระหว่างสถานที่ ประมาณจากระยะห่างที่พัก (ข้อมูลสมมติ)
 export const driveBetween = (a, b) => Math.max(10, Math.round(((a.driveMin + b.driveMin) * 0.6) / 5) * 5);
 
 // places เรียงตามลำดับที่จะไป คืนรายการจุดแวะ จุดแรกและจุดสุดท้ายคือที่พัก

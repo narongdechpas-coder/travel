@@ -1,4 +1,4 @@
-// ลิงก์ Google Maps URLs ไม่ต้องใช้ key (M2 จะแนบ place_id)
+// ลิงก์ Google Maps URLs ไม่ต้องใช้ key
 const url = (path, params) => `https://www.google.com/maps/${path}/?${new URLSearchParams({ api: '1', ...params })}`;
 
 export const navigateUrl = to => url('dir', { destination: to });

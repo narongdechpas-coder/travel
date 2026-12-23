@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-23",
+  "routes": {
+    "น่าน": [{ "mode": "air", "to": "สนามบินน่าน", "min": 85 }],
+    "เลย": [{ "mode": "air", "to": "สนามบินเลย", "min": 75 }],
+    "ตราด": [{ "mode": "air", "to": "สนามบินตราด", "min": 65 }],
+    "เชียงใหม่": [
+      { "mode": "bus", "from": "สถานีขนส่งหมอชิต 2", "to": "สถานีขนส่งเชียงใหม่", "min": 600, "fare": [661, 1078], "source": "FateAtlas", "url": "https://fateatlas.com/en/p/bangkok-to-chiang-mai" },
+      { "mode": "train", "from": "สถานีกลางกรุงเทพอภิวัฒน์", "to": "สถานีรถไฟเชียงใหม่", "min": 620, "fare": [558, 653], "source": "FateAtlas", "url": "https://fateatlas.com/en/p/bangkok-to-chiang-mai" }],
+    "เชียงราย": [
+      { "mode": "bus", "from": "สถานีขนส่งหมอชิต 2", "to": "สถานีขนส่งเชียงราย แห่งที่ 2", "min": 720, "fare": [720, 1070], "source": "Visit Thailand Today", "url": "https://www.visitthailandtoday.com/guides/bangkok-to-chiang-rai" }],
+    "กระบี่": [
+      { "mode": "bus", "from": "สถานีขนส่งสายใต้ใหม่", "to": "สถานีขนส่งกระบี่", "min": 690, "fare": [1000, 1380], "source": "SiamTickets", "note": "หน้าเว็บอายุเกิน 1 ปี ราคาอาจเปลี่ยน", "url": "https://siamtickets.com/vip-bus-bangkok-to-krabi/" }],
+    "ภูเก็ต": [
+      { "mode": "bus", "from": "สถานีขนส่งสายใต้ใหม่", "to": "สถานีขนส่งภูเก็ต", "min": 780, "fare": [660, 1000], "source": "Clever Tourists", "url": "https://clevertourists.com/resources/bangkok-to-phuket-flight-bus-train-guide" }],
+    "ขอนแก่น": [
+      { "mode": "bus", "from": "สถานีขนส่งหมอชิต 2", "to": "สถานีขนส่งขอนแก่น", "min": 390, "fare": [380, 650], "source": "Visit Thailand Today", "url": "https://www.visitthailandtoday.com/guides/bangkok-to-khon-kaen" },
+      { "mode": "train", "from": "สถานีกลางกรุงเทพอภิวัฒน์", "to": "สถานีรถไฟขอนแก่น", "min": 405, "fare": [277, 477], "source": "Visit Thailand Today", "url": "https://www.visitthailandtoday.com/guides/bangkok-to-khon-kaen" }],
+    "อุบลราชธานี": [
+      { "mode": "bus", "from": "กรุงเทพฯ (เช็กจุดขึ้นรถ)", "to": "สถานีขนส่งอุบลราชธานี", "min": 600, "fare": [400, 750], "source": "Adventure Thailand", "url": "https://www.adventure-thailand.com/get-from-bangkok-to-ubon-ratchathani/" },
+      { "mode": "train", "from": "กรุงเทพฯ (เช็กสถานีต้นทาง)", "to": "สถานีรถไฟอุบลราชธานี", "min": 630, "fare": [230, 580], "source": "Adventure Thailand", "url": "https://www.adventure-thailand.com/get-from-bangkok-to-ubon-ratchathani/" }],
+    "ตรัง": [
+      { "mode": "bus", "from": "สถานีขนส่งสายใต้ใหม่", "to": "สถานีขนส่งตรัง", "min": 720, "fare": [700, 900], "source": "Travelfish", "url": "https://www.travelfish.org/transport/thailand/southern_thailand/trang/trang/all" },
+      { "mode": "train", "from": "กรุงเทพฯ (เช็กสถานีต้นทาง)", "to": "สถานีรถไฟตรัง", "min": 820, "fare": [244, 244], "source": "Baolau", "url": "https://www.baolau.com/en/s/bangkok/trang/train/" }],
+    "นครศรีธรรมราช": [
+      { "mode": "bus", "from": "สถานีขนส่งสายใต้ใหม่", "to": "สถานีขนส่งนครศรีธรรมราช", "min": 730, "fare": [900, 950], "source": "Rome2Rio", "url": "https://www.rome2rio.com/s/Bangkok/Nakhon-Si-Thammarat" },
+      { "mode": "train", "from": "สถานีกลางกรุงเทพอภิวัฒน์", "to": "สถานีรถไฟนครศรีธรรมราช", "min": 830, "fare": [270, 900], "source": "Rome2Rio", "url": "https://www.rome2rio.com/s/Bangkok/Nakhon-Si-Thammarat" }],
+    "นครราชสีมา": [
+      { "mode": "train", "from": "สถานีกลางกรุงเทพอภิวัฒน์", "to": "สถานีรถไฟนครราชสีมา", "min": 231, "fare": [100, 410], "source": "Visit Thailand Today", "url": "https://www.visitthailandtoday.com/guides/bangkok-to-korat" }],
+    "อยุธยา": [
+      { "mode": "train", "from": "สถานีกลางกรุงเทพอภิวัฒน์", "to": "สถานีรถไฟอยุธยา", "min": 65, "fare": [20, 20], "source": "Visit Thailand Today", "url": "https://www.visitthailandtoday.com/guides/bangkok-to-ayutthaya" }],
+    "ระยอง": [
+      { "mode": "van", "from": "กรุงเทพฯ (เช็กจุดขึ้นรถ)", "to": "ระยอง", "min": 210, "fare": [220, 220], "source": "12Go", "url": "https://12go.asia/en/operator/rayong-tour" }]
+  }
+}

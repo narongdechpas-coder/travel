@@ -70,5 +70,6 @@ export function advice(destinations, q) {
   if (all.some(x => x.left < 1)) tips.push(tripDays(q) > 1 ? 'เพิ่มวัน หรือเปลี่ยนเวลาออกและกลับ' : 'เพิ่มวัน'); // วันเดียวเหลือ 0 วันเสมอตาม L5
   if (!q.area && all.some(x => x.left >= 1 && x.total !== null && !withinLimit(x.total, q.budget))) tips.push('เพิ่มงบ');
   if (q.scope) tips.push('เปลี่ยนภาคหรือประเทศ');
+  if (q.mode) tips.push('เปลี่ยนวิธีเดินทาง');
   return tips;
 }

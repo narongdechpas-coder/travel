@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AREAS, ORIGINS, PEOPLE_MAX, ROOM_TYPES, SLOTS, STYLES } from '../config.js';
+import { AREAS, MODES, ORIGINS, PEOPLE_MAX, ROOM_TYPES, SLOTS, STYLES } from '../config.js';
 import { tripDays } from '../lib/time.js';
 import { validateForm } from '../lib/validate.js';
 
@@ -81,6 +81,10 @@ export default function FormPage({ form, setForm, destinations, planName, onSear
       <fieldset><legend>ไปไหน</legend>
         <Chips name="scope" options={[['', 'ได้หมด'], ['th', 'ในไทย'], ['abroad', 'ต่างประเทศ']]} value={form.scope}
           onChange={scope => set({ scope, area: '', city: '' })} /></fieldset>
+
+      <fieldset><legend>เดินทางแบบไหน</legend>
+        <Chips name="mode" options={[['', 'ได้หมด'], ...Object.entries(MODES)]} value={form.mode} onChange={mode => set({ mode })} />
+        <p className="note">เปลี่ยนของแต่ละที่ได้อีกในหน้าเทียบ</p></fieldset>
 
       {form.scope && <fieldset><legend>{form.scope === 'th' ? 'เลือกภาค' : 'เลือกประเทศ'}</legend>
         <Chips name="area" options={[['', form.scope === 'th' ? 'ทุกภาค' : 'ทุกประเทศ'], ...same(AREAS[form.scope])]} value={form.area}
