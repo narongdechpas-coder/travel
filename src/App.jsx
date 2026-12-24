@@ -10,6 +10,7 @@ import { loadPlan, savePlan, loadForm, saveForm } from './lib/storage.js';
 import FormPage from './components/FormPage.jsx';
 import ComparePage from './components/ComparePage.jsx';
 import PlanPage from './components/PlanPage.jsx';
+import LoginPage from './components/LoginPage.jsx';
 
 const EMPTY = {
   startDate: '', endDate: '', departSlot: 'เช้า', returnSlot: 'ค่ำ', budget: '', people: PEOPLE_DEFAULT,
@@ -30,6 +31,15 @@ export default function App() {
   const [query, setQuery] = useState(null);
   const [offer, setOffer] = useState(null);
   const [saveFailed, setSaveFailed] = useState(false);
+  const [gate, setGate] = useState(null); // null = เข้าได้, 'login', 'setup'
+
+  // ไม่มีเน็ตให้เข้าได้ จะได้อ่านแผนระหว่างเดินทาง ส่วนการค้นตรวจรหัสที่ server อยู่แล้ว
+  useEffect(() => {
+    const lock = () => setGate('login');
+    addEventListener('need-login', lock);
+    fetch('/api/session').then(r => { if (r.status === 401) lock(); else if (r.status === 503) setGate('setup'); }).catch(() => {});
+    return () => removeEventListener('need-login', lock);
+  }, []);
 
   useEffect(() => { saveForm(form); }, [form]);
   useEffect(() => { if (plan) setSaveFailed(!savePlan(plan)); }, [plan]);
@@ -79,19 +89,20 @@ export default function App() {
         <span>รุ่นทดลอง: เที่ยวบินจาก Kiwi.com รอบรถไฟไทยจาก 12Go ส่วนที่พัก รีวิว และวันปิดยังเป็นข้อมูลสมมติ</span></div></header>
       <main className="wrap">
         {saveFailed && <p className="err" role="alert">บันทึกแผนลงเครื่องไม่ได้ ปิดหน้านี้แล้วแผนจะหาย ลองปิดโหมดส่วนตัวของ browser</p>}
+        {gate ? <LoginPage unset={gate === 'setup'} onDone={() => setGate(null)} /> : <>
         {page === 'form' && <FormPage form={form} setForm={setForm} destinations={DESTINATIONS}
           planName={plan && byId(plan.destId).name} onSearch={search} onKeepPlan={() => go('plan')} />}
         {page === 'compare' && query && <ComparePage key={JSON.stringify(query)} query={query} offer={offer} destinations={DESTINATIONS} pool={poolFor(query)}
           onShuffle={() => setOffer(nextOffer(candidates(poolFor(query), query), offer, query))}
           onScope={changeScope} onEdit={() => go('form')} onPlan={createPlan} hasPlan={!!plan} />}
         {page === 'plan' && plan && <PlanPage plan={plan} setPlan={setPlan} dest={planDest(plan)}
-          tab={tab} setTab={setTab} today={today} />}
+          tab={tab} setTab={setTab} today={today} />}</>}
       </main>
-      <nav className="menu" aria-label="เมนูหลัก">
+      {!gate && <nav className="menu" aria-label="เมนูหลัก">
         {[['form', 'กรอก', true], ['compare', 'เทียบ', !!query], ['plan', 'แผน', !!plan]].map(([id, label, on]) => (
           <button key={id} disabled={!on} aria-current={page === id ? 'page' : undefined} onClick={() => go(id)}>{label}</button>
         ))}
-      </nav>
+      </nav>}
     </>
   );
 }

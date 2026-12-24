@@ -23,7 +23,9 @@ export function FlightPrice({ flight: f }) {
 export function LiveStatus({ found, mode, onRetry }) {
   const name = LIVE_NAME[mode], src = LIVE_SOURCE[mode], open = <a className="btn" href={src.url} target="_blank" rel="noopener">เปิด {src.name}</a>;
   if (found.state === 'loading') return <p className="note" role="status">กำลังหา{name}จริงจาก {src.name}</p>;
-  if (found.state === 'error') return <div className="box" role="alert"><b>ดึง{name}จาก {src.name} ไม่ได้</b>
+  if (found.state === 'quota') return <div className="box" role="alert"><b>ค้นครบ {money(found.usage.cap)} ครั้งของเดือนนี้แล้ว</b>
+    <p>แอปจึงหยุดค้น{name} งบและเวลาเดินทางยังไม่ครบ เริ่มนับใหม่วันที่ 1 เดือนหน้า ระหว่างนี้ค้นเองที่ {src.name}</p>{open}</div>;
+  if (found.state === 'error') return <div className="box" role="alert"><b>{found.why === 'store' ? 'ตัวนับการค้นไม่ทำงาน จึงหยุดค้นไว้ก่อน' : `ดึง${name}จาก ${src.name} ไม่ได้`}</b>
     <p>งบและเวลาเดินทางจึงยังไม่ครบ</p><div className="row"><button onClick={onRetry}>ลองใหม่</button>{open}</div></div>;
   return <div className="box"><b>ไม่พบ{name}ในวันที่เลือก</b>
     <p>{mode === 'train' ? 'อาจเต็มหรือยังไม่เปิดขาย หรือทริปสั้นกว่าเวลานั่งรถไฟ ' : ''}ลองเปลี่ยนวัน หรือค้นเองที่ {src.name}</p>{open}</div>;

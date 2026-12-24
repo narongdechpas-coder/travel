@@ -15,6 +15,8 @@
 | `npm test` | ทดสอบสูตรกับตารางทดสอบใน PRD |
 | `npm run build` | สร้างไฟล์พร้อมวางเว็บไว้ใน `dist` |
 
+ต้องมีรหัสผ่านก่อนเข้าแอป: ในเครื่องใส่ `APP_PASSWORD` ใน `.env.local` ส่วนของจริงตั้ง environment variable ชื่อเดียวกันใน Netlify (อย่างน้อย 8 ตัว) แล้ว deploy ใหม่ ห้ามใส่รหัสจริงในโค้ด
+
 ทดสอบแท็บ "วันนี้": คัดลอก `.env.example` เป็น `.env.local` แก้วันที่ แล้วเปิด `npm run dev` ใหม่
 
 ## อะไรอยู่ตรงไหน
@@ -26,9 +28,11 @@
 | `src/lib/cost.js` | L2 งบ |
 | `src/lib/legs.js` | L4, L5 เวลาเดินทางและวันเที่ยวที่เหลือ |
 | `src/lib/routes.js` | วิธีเดินทางของแต่ละที่ และใส่เที่ยวบินจริงลงในงบกับเวลา |
-| `src/lib/flightSearch.js` | ค้นเที่ยวบินฝั่ง server ใช้ผ่าน `netlify/functions/flights.mjs` |
+| `src/lib/api.js` | รับคำขอ `/api` ฝั่ง server ใช้ผ่าน `netlify/functions` |
+| `src/lib/guard.js` | รหัสผ่าน และ L12 ตัวนับการค้นต่อเดือนใน Netlify Blobs เพดานอยู่ที่ `CAPS` ใน `src/config.js` |
+| `src/lib/flightSearch.js` | ค้นเที่ยวบิน |
 | `src/data/photos.json` | รูปสถานที่จาก Wikimedia Commons พร้อมชื่อผู้ถ่ายและ license ไฟล์อยู่ใน `public/photos` |
-| `src/lib/trains.js` | ค้นรอบรถไฟไทยและจับคู่ขาไปขากลับ ใช้ผ่าน `netlify/functions/trains.mjs` |
+| `src/lib/trains.js` | ค้นรอบรถไฟไทยและจับคู่ขาไปขากลับ |
 | `src/data/routes.json` | ค่ารถทัวร์ รถตู้ รถไฟ พร้อมลิงก์ที่มา |
 | `src/lib/route.js` | L6, L7, L8 ตารางของวันและมื้อเที่ยง |
 | `src/lib/plan.js` | สร้าง ย้าย ข้าม ใส่เวลาตั๋ว และเลี่ยงวันปิด |

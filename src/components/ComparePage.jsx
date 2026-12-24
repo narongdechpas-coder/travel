@@ -31,6 +31,7 @@ export default function ComparePage({ query: q, offer, destinations, pool, onShu
     const flight = found && (pair ? pair.trip : found.deals[index ?? 0] ?? null);
     return { ...evaluate(withFlight(d, flight, q), q), found, flight, pair, index: index ?? 0 };
   });
+  const usage = list.map(y => y.found?.usage).filter(Boolean).sort((a, b) => b.used - a.used)[0];
   const poolSize = q.city ? 1 : candidates(pool, q).length;
   const x = list.find(y => y.dest.id === picked) ?? list[0];
   const where = q.area || { th: 'ไทย', abroad: 'ต่างประเทศ' }[q.scope] || '';
@@ -62,7 +63,7 @@ export default function ComparePage({ query: q, offer, destinations, pool, onShu
             <b>{y.dest.name}</b>
             <strong>{y.total === null ? '-' : money(y.total)}</strong>
             {y.found?.state === 'loading' ? <span>กำลังหา{LIVE_NAME[y.dest.mode]}</span> : <Diff {...y} />}
-            {y.found && !y.flight ? y.found.state !== 'loading' && <span className="hot">{y.found.state === 'error' ? 'ดึง' : 'ไม่พบ'}{LIVE_NAME[y.dest.mode]}{y.found.state === 'error' && 'ไม่ได้'}</span>
+            {y.found && !y.flight ? y.found.state !== 'loading' && <span className="hot">{{ error: `ดึง${LIVE_NAME[y.dest.mode]}ไม่ได้`, quota: 'ค้นครบโควตา' }[y.found.state] ?? `ไม่พบ${LIVE_NAME[y.dest.mode]}`}</span>
               : <><span>{MODES[y.dest.mode]} {hours(journeyMinutes(calcLegs(y.dest, q)))} ชม.</span><span>เที่ยว {y.left} วัน</span></>}
             {!y.styleMatch && <span className="hot">ไม่ตรงแนว</span>}
           </button>))}
@@ -71,6 +72,7 @@ export default function ComparePage({ query: q, offer, destinations, pool, onShu
       {!q.city && poolSize > OFFER_COUNT && <button className="full" onClick={() => { setPicked(null); onShuffle(); }}>สุ่มใหม่</button>}
       {offer.repeated && <p className="note" role="status">ดูครบทุกที่ในเงื่อนไขนี้แล้ว จึงมีที่เดิมปนมา</p>}
       {scopePicker}
+      {usage && <p className="note">ค้นเที่ยวบินและรถไฟเดือนนี้ {money(usage.used)} จาก {money(usage.cap)} ครั้ง</p>}
       {x && <Detail x={x} q={q} onPlan={onPlan} hasPlan={hasPlan}
         onMode={m => { setModes(s => ({ ...s, [x.dest.id]: m })); setPicks(s => ({ ...s, [x.dest.id]: undefined })); }}
         onPick={i => setPicks(s => ({ ...s, [x.dest.id]: i }))} onRetry={() => flights.retry(x.dest)} />}

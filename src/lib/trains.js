@@ -1,7 +1,7 @@
 // รอบรถไฟไทยจาก 12Go: อ่านคำตอบ ค้น และจับคู่ขาไปกับขากลับ
 import { FLIGHT_WINDOW, STATIONS } from '../config.js';
 import { addDays, parseClock } from './time.js';
-import { callTool, handleSearch, linkTo, newDeadline } from './searchApi.js';
+import { callTool, linkTo, newDeadline } from './searchApi.js';
 
 const URL_12GO = 'https://mcp.12go.asia/mcp';
 
@@ -38,7 +38,6 @@ export async function searchTrains({ to, start, end, dep, ret }, doFetch = fetch
   const backs = [...readTrains(go.return_trip, town), ...readTrains(eve, town)].filter(t => t.arriveAt.startsWith(end));
   return { outs: sortTrains(outs, dep, 'departAt'), backs: sortTrains(backs, ret, 'arriveAt'), pricedAt: new Date().toISOString() };
 }
-export const handleTrains = (req, doFetch) => handleSearch(req, STATIONS, p => searchTrains(p, doFetch));
 
 // จับคู่ตามที่เลือก ขากลับต้องออกหลังขาไปถึง ไม่มีคู่ที่ใช้ได้คืน trip เป็น null
 export function pairTrains({ outs = [], backs = [], pricedAt }, pick = {}) {

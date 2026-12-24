@@ -1,6 +1,6 @@
 // ค้นเที่ยวบินจาก Kiwi.com ฝั่ง server ใช้ทั้งใน Netlify Function และตอนรันในเครื่อง
-import { AIRPORTS, FLIGHT_WINDOW } from '../config.js';
-import { callTool, handleSearch, linkTo, newDeadline } from './searchApi.js';
+import { FLIGHT_WINDOW } from '../config.js';
+import { callTool, linkTo, newDeadline } from './searchApi.js';
 
 const URL_KIWI = 'https://mcp.kiwi.com';
 const journey = j => ({
@@ -37,4 +37,3 @@ export async function searchFlights({ to, start, end, dep, ret }, doFetch = fetc
   // บินตรงก่อน แล้วค่อยแบบต่อเครื่อง
   return { deals: [...nonstop, ...any.filter(d => d.out.stops + d.back.stops > 0)], matched: false };
 }
-export const handleFlights = (req, doFetch) => handleSearch(req, AIRPORTS, p => searchFlights(p, doFetch));

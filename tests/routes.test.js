@@ -3,7 +3,9 @@ import DEST from '../src/data/destinations.json';
 import ROUTES from '../src/data/routes.json';
 import { AIRPORTS, MODES } from '../src/config.js';
 import { airportOf, modesOf, priceAgeHours, withFlight, withMode } from '../src/lib/routes.js';
-import { handleFlights, readDeals } from '../src/lib/flightSearch.js';
+import { readDeals } from '../src/lib/flightSearch.js';
+import { handleFlights } from '../src/lib/api.js';
+import { env, signed } from './env.js';
 import { calcLegs, destinationDaysLeft } from '../src/lib/legs.js';
 import { destinationCost } from '../src/lib/cost.js';
 import { dayPlan, makePlan, setTicket } from '../src/lib/plan.js';
@@ -85,7 +87,7 @@ describe('เที่ยวบินจริง', () => {
 });
 
 describe('ตัวค้นฝั่ง server', () => {
-  const ask = (s, f) => handleFlights(new Request(`http://x/api/flights?${s}`), f);
+  const ask = (s, f) => handleFlights(signed(`http://x/api/flights?${s}`), env(), f);
   const ok = 'to=KBV&start=2027-02-12&end=2027-02-16&dep=เช้า&ret=ค่ำ';
   const say = itineraries => new Response(`event: message\ndata: ${JSON.stringify({ result: { structuredContent: { currency: 'THB', itineraries } } })}\n\n`);
   test('รับเฉพาะสนามบินและค่าที่ถูก', async () => {

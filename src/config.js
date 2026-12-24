@@ -53,3 +53,5 @@ export const STATIONS = {
 export const LIVE_NAME = { air: 'เที่ยวบิน', train: 'รอบรถไฟ' };
 // แหล่งของเที่ยวบินและรอบรถไฟจริง
 export const LIVE_SOURCE = { air: { name: 'Kiwi.com', url: 'https://www.kiwi.com/' }, train: { name: '12Go', url: 'https://12go.asia/th' } };
+// ค้นเที่ยวบินและรอบรถไฟรวมกันได้กี่ครั้งต่อเดือน (A11 สมมติไว้ รอแจ็คยืนยัน)
+export const CAPS = { live: 1000 };

@@ -1,8 +1,5 @@
 // เรียกตัวค้นของ Kiwi.com (เที่ยวบิน) และ 12Go (รถไฟ) ฝั่ง server ทั้งคู่ไม่ต้องใช้ key
-import { FLIGHT_WINDOW } from '../config.js';
-
 const LIMIT_MS = 25000;
-const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && !Number.isNaN(Date.parse(s));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 export const newDeadline = () => Date.now() + LIMIT_MS;
 
@@ -40,17 +37,3 @@ export async function callTool(url, name, args, { deadline, timeout, doFetch }) 
 
 // ลิงก์จองต้องอยู่ในเว็บของแหล่งข้อมูลเท่านั้น
 export const linkTo = (u, host) => { try { const x = new URL(u); return x.protocol === 'https:' && (x.host === host || x.host.endsWith(`.${host}`)) ? u : null; } catch { return null; } };
-
-// allowed = ปลายทางในแอปเท่านั้น คนอื่นจึงใช้เป็นตัวค้นทั่วไปไม่ได้
-export async function handleSearch(req, allowed, search) {
-  const p = Object.fromEntries(new URL(req.url).searchParams);
-  const reply = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
-  if (req.method !== 'GET') return reply({ error: 'method' }, 405);
-  const ok = Object.values(allowed).includes(p.to) && isDate(p.start) && isDate(p.end) && p.end >= p.start
-    && Object.hasOwn(FLIGHT_WINDOW, p.dep) && Object.hasOwn(FLIGHT_WINDOW, p.ret);
-  if (!ok) return reply({ error: 'input' }, 400);
-  try { return reply(await search(p)); } catch (e) {
-    console.error('search', p.to, e.message);
-    return reply({ error: 'source' }, 502);
-  }
-}

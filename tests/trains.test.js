@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import DEST from '../src/data/destinations.json';
-import { handleTrains, nightsOnTrain, pairTrains, readTrains, sortTrains } from '../src/lib/trains.js';
+import { nightsOnTrain, pairTrains, readTrains, sortTrains } from '../src/lib/trains.js';
+import { handleTrains } from '../src/lib/api.js';
+import { env, signed } from './env.js';
 import { stationOf, withFlight, withMode } from '../src/lib/routes.js';
 import { calcLegs, returnDay } from '../src/lib/legs.js';
 import { destinationCost } from '../src/lib/cost.js';
@@ -22,7 +24,7 @@ const say = r => Response.json({ result: { structuredContent: r } });
 const place = s => ({ slug: s.toLowerCase().replaceAll(' ', '-') });
 const server = async (_, o) => { const a = JSON.parse(o.body).params.arguments;
   return say({ status: 'ok', resolved_from: place(a.from), resolved_to: place(a.to), link, departures: a.from === 'Bangkok' ? OUT : [EVE], ...(a.return_date && { return_trip: { departures: [LATE], link } }) }); };
-const ask = (s, f = server) => handleTrains(new Request(`http://x/api/trains?${s}`), f);
+const ask = (s, f = server) => handleTrains(signed(`http://x/api/trains?${s}`), env(), f);
 const ok = 'to=Trang&start=2027-02-12&end=2027-02-16&dep=ค่ำ&ret=เช้า';
 
 test('ทิ้งขบวนที่จองไม่ได้ ต่อรถ ขึ้นสถานีอื่น และสกุลเงินอื่น', () => {
