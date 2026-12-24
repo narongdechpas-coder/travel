@@ -43,3 +43,13 @@ test('แผนช่วงปิดยาวไม่วางที่นั�
   const forced = { ...p, items: [{ place: i, day: 1, status: 'in' }] };
   expect(dayPlan(forced, d, 1).problems[0]).toMatch('ปิดยาวช่วงนี้');
 });
+
+test('จังหวัดไทยทุกแห่งมีข้อมูลจริงครบ และวันปิดที่ค้นมาใช้ได้', () => {
+  const miss = DEST.filter(d => d.scope === 'th').flatMap(d => d.places).filter(p => !p.sources).map(p => p.name);
+  expect(miss).toEqual([]);
+  expect(['2027-02-11', '2027-02-12', '2027-02-14', '2027-02-15'].map(s => on(s, 'ตลาดน้ำอัมพวา'))).toEqual([true, false, false, true]);
+  expect(['2027-05-31', '2027-06-01', '2027-09-30', '2027-10-01'].map(s => on(s, 'ภูกระดึง'))).toEqual([false, true, true, false]);
+  expect(['2027-09-30', '2027-10-01', '2027-12-15', '2027-12-16'].map(s => on(s, 'น้ำตกกรุงชิง'))).toEqual([false, true, true, false]);
+  expect(on('2027-02-15', 'พิพิธภัณฑ์ไดโนเสาร์ภูเวียง')).toBe(true); // จันทร์
+  expect(on('2027-02-15', 'วัดร่องขุ่น')).toBe(false); // ของเดิมสมมติว่าปิดวันจันทร์
+});
