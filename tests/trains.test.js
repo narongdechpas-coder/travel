@@ -70,3 +70,12 @@ describe('ขอบเขต', () => {
     expect(stationOf(DEST.find(d => d.name === 'คานาซาวะ'))).toBeUndefined();
   });
 });
+
+test('12Go สะดุดครั้งเดียวให้ลองใหม่เอง สะดุดตลอดจึงบอกว่าดึงไม่ได้', async () => {
+  const slips = [() => { throw new TypeError('fetch failed'); }, () => new Response('', { status: 503 }), () => say({ status: 'error', reason_code: 'upstream' })];
+  for (const bad of slips) {
+    let n = 0;
+    expect((await ask(ok, async (u, o) => (n++ ? server(u, o) : bad()))).status).toBe(200);
+    expect((await ask(ok, async () => bad())).status).toBe(502);
+  }
+}, 20000);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import DESTINATIONS from './data/destinations.json';
+import DESTINATIONS from './data/index.js';
 import { PEOPLE_DEFAULT, ROOM_DEFAULT, ORIGINS } from './config.js';
 import { todayISO, todayIndex } from './lib/time.js';
 import { parseBudget } from './lib/validate.js';
@@ -86,7 +86,7 @@ export default function App() {
   return (
     <>
       <header className="top"><div className="wrap"><b>ไปไหนดี</b>
-        <span>รุ่นทดลอง: เที่ยวบินจาก Kiwi.com รอบรถไฟไทยจาก 12Go ส่วนที่พัก รีวิว และวันปิดยังเป็นข้อมูลสมมติ</span></div></header>
+        <span>รุ่นทดลอง: เที่ยวบินจาก Kiwi.com รอบรถไฟไทยจาก 12Go วันปิดกับค่าเข้ามีข้อมูลจริง 5 เมือง ที่พักและที่เหลือยังเป็นข้อมูลสมมติ</span></div></header>
       <main className="wrap">
         {saveFailed && <p className="err" role="alert">บันทึกแผนลงเครื่องไม่ได้ ปิดหน้านี้แล้วแผนจะหาย ลองปิดโหมดส่วนตัวของ browser</p>}
         {gate ? <LoginPage unset={gate === 'setup'} onDone={() => setGate(null)} /> : <>

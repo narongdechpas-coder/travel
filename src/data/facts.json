@@ -1,0 +1,359 @@
+{
+ "checkedAt": "2026-12-24",
+ "places": {
+  "วัดพระธาตุดอยสุเทพ": {
+   "closed": "เปิดทุกวัน",
+   "hours": "ราว 5.00–21.00 น. บางเว็บบอกเปิด 6.00 น. ปิดเร็วกว่านี้",
+   "entry": "ต่างชาติ 30 บาท (บางเว็บ 40–50) หลายเว็บบอกคนไทยฟรี",
+   "tip": "บันไดนาค 306 ขั้น หรือขึ้นรถราง",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-phra-that-doi-suthep/"
+    ],
+    [
+     "Visit Thailand Today",
+     "https://www.visitthailandtoday.com/guides/doi-suthep-guide"
+    ]
+   ]
+  },
+  "บ้านข้างวัด เชียงใหม่": {
+   "closed": "ปิดวันจันทร์ (บางเว็บบอกเปิดทุกวัน)",
+   "closedDays": [
+    1
+   ],
+   "hours": "10.00–18.00 น.",
+   "entry": "ฟรี",
+   "tip": "เสาร์อาทิตย์มีตลาดงานคราฟต์ วันธรรมดาเงียบกว่า",
+   "review": "ร่มรื่น มีงานคราฟต์และคาเฟ่",
+   "reviewFrom": [
+    "Wongnai",
+    "https://www.wongnai.com/attractions/326929QW"
+   ],
+   "sources": [
+    [
+     "Visit Thailand Today",
+     "https://www.visitthailandtoday.com/guides/things-to-do-in-chiang-mai"
+    ],
+    [
+     "Nomado",
+     "https://www.nomadotravel.app/th/attractions/baan-kang-wat"
+    ]
+   ]
+  },
+  "ดอยอินทนนท์": {
+   "closed": "เปิดทุกวัน แต่เส้นทางกิ่วแม่ปานปิด 1 มิ.ย. ถึง 31 ต.ค.",
+   "hours": "ราว 5.00–18.00 น.",
+   "entry": "คนไทย 40–60 บาท (ในเว็บเดียวกันบอกไม่ตรงกัน) ต่างชาติ 300 บาท รถ 30 บาท",
+   "tip": "กิ่วแม่ปานต้องมีไกด์ กลุ่มละราว 200 บาท",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/doi-inthanon-national-park/"
+    ],
+    [
+     "กิ่วแม่ปาน",
+     "https://www.thaiholidayguide.com/attraction/kew-mae-pan/"
+    ]
+   ]
+  },
+  "ไนท์บาซาร์ เชียงใหม่": {
+   "closed": "เปิดทุกวัน",
+   "hours": "ราว 18.00–24.00 น.",
+   "entry": "ฟรี",
+   "tip": "คนเยอะสุด 19.00–21.00 น. ร้านส่วนใหญ่รับเงินสด",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/chiang-mai-night-bazaar/"
+    ]
+   ]
+  },
+  "วัดถ้ำเสือ กระบี่": {
+   "closed": "เปิดทุกวัน",
+   "hours": "6.00–18.00 น.",
+   "entry": "ฟรีหรือ 50 บาท (แหล่งข้อมูลไม่ตรงกัน)",
+   "tip": "บันได 1,260 ขั้น (ป้ายเดิม 1,237) แต่งตัวปิดไหล่และเข่า",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-tham-suea-tiger-cave-temple/"
+    ]
+   ]
+  },
+  "สระมรกต กระบี่": {
+   "closed": "เปิดทุกวัน",
+   "hours": "ราว 8.30–17.00 น.",
+   "entry": "คนไทย 30 บาท ต่างชาติ 400 บาท (คนไทยพบแหล่งเดียว)",
+   "tip": "ไปตอนเปิดประตู น้ำใสที่สุด",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/sa-morakot-emerald-pool/"
+    ],
+    [
+     "Krabi Nature",
+     "https://krabinature.com/emerald-pool-krabi/"
+    ]
+   ]
+  },
+  "หาดไร่เลย์": {
+   "closed": null,
+   "hours": null,
+   "entry": "หาดพระนางที่อยู่ติดกันเข้าฟรี ส่วนหาดไร่เลย์ไม่พบว่ามีค่าเข้า",
+   "tip": "เรือหางยาวจากอ่าวนางราว 100 บาทต่อเที่ยว รอเต็มลำจึงออก",
+   "sources": [
+    [
+     "หาดพระนาง",
+     "https://www.thaiholidayguide.com/attraction/phranang-cave-beach/"
+    ],
+    [
+     "CK Travels",
+     "https://www.cktravels.com/krabi-ao-nang-to-railay-beach-longtail-boat/"
+    ]
+   ]
+  },
+  "เกาะพีพี": {
+   "closed": "อุทยานเปิดทุกวัน แต่อ่าวมาหยาปิด 1 ส.ค. ถึง 30 ก.ย. (ปี 2026)",
+   "hours": "8.00–17.00 น.",
+   "entry": "คนไทย 40 บาท ต่างชาติ 400 บาท",
+   "tip": "อ่าวมาหยาห้ามว่ายน้ำ",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/hat-noppharat-thara-mu-ko-phi-phi-national-park/"
+    ],
+    [
+     "Time Out",
+     "https://www.timeout.com/bangkok/news/thailand-famous-maya-bay-reopens-092926"
+    ]
+   ]
+  },
+  "วัดภูมินทร์": {
+   "closed": "เปิดทุกวัน",
+   "hours": "ราว 6.00–18.00 น. บางเว็บบอก 7.00–19.00 น.",
+   "entry": "ฟรี (มีเว็บหนึ่งบอก 50 บาท)",
+   "tip": "ถ่ายรูปจิตรกรรมได้ แต่ห้ามใช้แฟลช",
+   "review": "ได้ 4.6 จาก 5 คนพูดถึงภาพกระซิบรัก และบอกว่าวัดเล็ก",
+   "reviewFrom": [
+    "Tripadvisor",
+    "https://www.tripadvisor.com/--d1181165.html"
+   ],
+   "sources": [
+    [
+     "Thaizer",
+     "https://www.thaizer.com/?p=13530"
+    ],
+    [
+     "TravelDojo",
+     "https://www.traveldojo.com/wat-phumin/"
+    ]
+   ]
+  },
+  "บ่อเกลือ น่าน": {
+   "closed": "ช่วงเข้าพรรษาและหน้าฝนมักหยุดต้มเกลือ วันที่เปลี่ยนทุกปี",
+   "hours": "ราว 8.00–17.00 น. (แต่ละเว็บไม่ตรงกัน)",
+   "entry": "ฟรี",
+   "tip": "จะดูต้มเกลือให้ไปหน้าแล้ง",
+   "review": "ได้ 3.9 จาก 5 (37 คน)",
+   "reviewFrom": [
+    "Wongnai",
+    "https://www.wongnai.com/photos/c9d5d94e61f54000a4ace4916b6d4b26"
+   ],
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/bo-kluea-rock-salt-well/"
+    ],
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/6-Nan/455-Salt-Well.html"
+    ]
+   ]
+  },
+  "ดอยเสมอดาว": {
+   "closed": "ปิด 1 มี.ค. ถึง 30 ก.ย. (จากประกาศปี 2018 เช็กปีนี้อีกครั้ง)",
+   "closedSpans": [
+    [
+     "03-01",
+     "09-30"
+    ]
+   ],
+   "hours": null,
+   "entry": "คนไทย 20 บาท ต่างชาติ 100 บาท (บางเว็บบอก 30 บาทเท่ากัน)",
+   "tip": "กางเต็นท์คนละ 30 บาทต่อคืน",
+   "review": "เหมาะกับดูดาว ท้องฟ้าโปร่ง",
+   "reviewFrom": [
+    "Wongnai",
+    "https://www.wongnai.com/attractions/331391Rf-ดอยเสมอดาว"
+   ],
+   "sources": [
+    [
+     "The Nation",
+     "https://www.nationthailand.com/thai-destination/30343568"
+    ],
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/si-nan-national-park/"
+    ],
+    [
+     "กรมประชาสัมพันธ์",
+     "https://www.prd.go.th/th/content/category/detail/id/31/iid/241171"
+    ]
+   ]
+  },
+  "ปัว น่าน": {
+   "closed": null,
+   "hours": "วัดต้นแหลงราว 6.00–18.00 น.",
+   "entry": "วัดต้นแหลงเข้าฟรี",
+   "tip": "วัดต้นแหลงเป็นวัดไทลื้อ อายุราว 200 ปี",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-ton-laeng/"
+    ]
+   ]
+  },
+  "Kenrokuen": {
+   "closed": "ไม่มีวันหยุดประจำ",
+   "hours": "7.00–18.00 น. (1 มี.ค. ถึง 15 ต.ค.) 8.00–17.00 น. (16 ต.ค. ถึงสิ้น ก.พ.)",
+   "entry": "ผู้ใหญ่ 320 เยน เด็ก 100 เยน เงินสดเท่านั้น",
+   "tip": "ช่วงเช้าก่อนเวลาเปิด เข้าได้เฉพาะประตู Renchi-mon กับ Zuishinzaka",
+   "sources": [
+    [
+     "เว็บทางการ",
+     "https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/e/info.html"
+    ]
+   ]
+  },
+  "Higashi Chaya District": {
+   "closed": "ย่านเปิดทุกวัน โรงน้ำชา Kaikaro ปิดวันพุธ",
+   "hours": "ร้านส่วนใหญ่ 10.00–17.00 น.",
+   "entry": "เดินฟรี โรงน้ำชา Shima 500 เยน Kaikaro 750 เยน",
+   "tip": "เช้าวันธรรมดาก่อน 10.00 น. คนน้อย",
+   "sources": [
+    [
+     "Japan Guide",
+     "https://www.japan-guide.com/e/e4206.html"
+    ],
+    [
+     "Tokyo Weekender",
+     "https://www.tokyoweekender.com/location/higashi-chaya-district/"
+    ]
+   ]
+  },
+  "21st Century Museum Kanazawa": {
+   "closed": "ห้องนิทรรศการปิดวันจันทร์ และปิดซ่อมทั้งแห่ง 6 พ.ค. 2027 ถึง มี.ค. 2028",
+   "closedDays": [
+    1
+   ],
+   "closedSpans": [
+    [
+     "2027-05-06",
+     "2028-03-31"
+    ]
+   ],
+   "hours": "10.00–18.00 น. ศุกร์เสาร์ถึง 20.00 น.",
+   "entry": "โซนส่วนกลางฟรี นิทรรศการราว 1,200 เยน",
+   "tip": "ถ้าจันทร์เป็นวันหยุดราชการจะเปิด แล้วปิดวันถัดไปแทน",
+   "sources": [
+    [
+     "ประกาศปิดของพิพิธภัณฑ์",
+     "https://www.kanazawa21.jp/data_list.php?g=75&d=141"
+    ],
+    [
+     "museum.or.jp",
+     "https://www.museum.or.jp/museum/10068"
+    ]
+   ]
+  },
+  "Omicho Market": {
+   "closed": "ปิดช่วงปีใหม่ หลายร้านปิดวันอาทิตย์ วันหยุด หรือวันพุธ",
+   "hours": "ราว 9.00–17.00 น. แล้วแต่ร้าน",
+   "entry": null,
+   "tip": "ร้านส่วนใหญ่ปิดช่วงบ่ายแก่ ไปก่อนเที่ยง",
+   "sources": [
+    [
+     "Visit Kanazawa",
+     "https://visitkanazawa.jp/en/spot/detail_10030.html"
+    ],
+    [
+     "Japan Guide",
+     "https://www.japan-guide.com/e/e4207.html"
+    ]
+   ]
+  },
+  "สถานีรถไฟกันตัง": {
+   "closed": "เปิดทุกวัน",
+   "hours": "ราว 8.00–17.00 น.",
+   "entry": "ฟรี (พบแหล่งเดียว)",
+   "tip": "ขึ้นทะเบียนเป็นโบราณสถานปี 1996",
+   "review": "พิพิธภัณฑ์ในสถานีมีรูปและของเก่าน่าสนใจ",
+   "reviewFrom": [
+    "Wanderlog",
+    "https://wanderlog.com/tp/4514/kantang-trip-planner"
+   ],
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/kantang-train-station/"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Kantang_railway_station"
+    ]
+   ]
+  },
+  "ถ้ำเลเขากอบ": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.00–17.00 น.",
+   "entry": "ค่าเรือ 300 บาท (แหล่งเดียว ไม่ชัดว่าต่อคนหรือต่อลำ)",
+   "tip": "บางช่วงต้องนอนราบลอดถ้ำ คนกลัวที่แคบไม่ควรไป",
+   "review": "น้ำค่อนข้างสูง ต้องนอนหงายราบไปกับเรือ",
+   "reviewFrom": [
+    "Wongnai",
+    "https://www.wongnai.com/photos/236003dbc9c64cac807d8832243e08e0"
+   ],
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/lay-khao-kob-cave/"
+    ]
+   ]
+  },
+  "ถ้ำมรกต เกาะมุก": {
+   "closed": "ปิด 1 มิ.ย. ถึง 30 ก.ย.",
+   "closedSpans": [
+    [
+     "06-01",
+     "09-30"
+    ]
+   ],
+   "hours": "ขึ้นกับน้ำขึ้นน้ำลง",
+   "entry": "คนไทย 40 บาท ต่างชาติ 200 บาท ไม่รวมค่าเรือ",
+   "tip": "ต้องว่ายน้ำผ่านอุโมงค์มืดราว 80 เมตร",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/ko-muk-and-tham-morakot/"
+    ],
+    [
+     "มติชน",
+     "https://www.matichon.co.th/region/news_2338290"
+    ]
+   ]
+  },
+  "หาดปากเมง": {
+   "closed": "เปิดทุกวัน",
+   "hours": "6.00–21.00 น.",
+   "entry": "ฟรี",
+   "tip": "ไม่มีไลฟ์การ์ด ห้องน้ำและที่อาบน้ำ 5–10 บาท",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/hat-pak-meng/"
+    ]
+   ]
+  }
+ }
+}

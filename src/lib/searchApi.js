@@ -6,7 +6,14 @@ export const newDeadline = () => Date.now() + LIMIT_MS;
 // คำตอบมาเป็น JSON ตรงๆ หรือเป็นบรรทัด "data: {...}"
 const parse = text => JSON.parse(text.trimStart().startsWith('{') ? text : text.split('\n').findLast(l => l.startsWith('data:')).slice(5));
 
+// สะดุดชั่วคราว (เน็ตหลุด, 5xx, ตัวค้นตอบว่าพลาด) ลองใหม่อีก 2 ครั้ง
 export async function callTool(url, name, args, { deadline, timeout, doFetch }) {
+  let slips = 0;
+  const slip = async e => {
+    if (++slips > 2 || deadline - Date.now() < 2000) throw e;
+    console.warn('retry', name, e.message);
+    await sleep(400 * slips);
+  };
   for (;;) {
     const left = deadline - Date.now();
     if (left < 1000) throw new Error('timeout');
@@ -20,7 +27,8 @@ export async function callTool(url, name, args, { deadline, timeout, doFetch }) 
       text = await res.text();
     } catch (e) {
       if (e.name === 'TimeoutError' && deadline - Date.now() > 1000) continue; // บางครั้งค้างเฉยๆ ลองใหม่มักได้
-      throw e;
+      await slip(e);
+      continue;
     }
     if (res.status === 429) {
       const wait = Math.min(Math.max(Number(res.headers.get('retry-after')) || 2, 1), 5) * 1000 + 500;
@@ -28,10 +36,12 @@ export async function callTool(url, name, args, { deadline, timeout, doFetch }) 
       await sleep(wait);
       continue;
     }
+    if (res.status >= 500) { await slip(new Error(`HTTP ${res.status}`)); continue; }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { result } = parse(text);
-    if (!result || result.isError) throw new Error('ตัวค้นใช้ไม่ได้ชั่วคราว');
-    return result.structuredContent ?? JSON.parse(result.content[0].text);
+    const data = result && !result.isError ? result.structuredContent ?? JSON.parse(result.content[0].text) : null;
+    if (!data || data.status === 'error') { await slip(new Error(`ตัวค้นตอบว่าพลาด ${data?.reason_code ?? ''}`)); continue; }
+    return data;
   }
 }
 

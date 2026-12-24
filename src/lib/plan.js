@@ -9,7 +9,10 @@ const itemsOf = (plan, dest, d) => plan.items.filter(t => t.day === d && t.statu
   .sort((a, b) => (dest.places[a.place].openFrom ?? 0) - (dest.places[b.place].openFrom ?? 0) || a.place - b.place);
 
 // วันปิด: closedDays คือวันที่ปิดทั้งแห่ง (0 = อาทิตย์) ปิดแค่บางร้านหรือไม่พบข้อมูลจะไม่มีค่านี้ จึงไม่กัน
-export const isClosed = (plan, place, d) => !!place.closedDays?.includes(weekday(addDays(plan.query.startDate, d)));
+// closedSpans คือช่วงที่ปิดยาว 'MM-DD' = ทุกปี 'YYYY-MM-DD' = ครั้งเดียว
+const onDate = (plan, d) => addDays(plan.query.startDate, d);
+const inSpan = (place, date) => !!place.closedSpans?.some(([from, to]) => { const x = date.slice(-from.length); return x >= from && x <= to; });
+export const isClosed = (plan, place, d) => inSpan(place, onDate(plan, d)) || !!place.closedDays?.includes(weekday(onDate(plan, d)));
 
 export function dayPlan(plan, dest, d) {
   const q = plan.query, n = tripDays(q), items = itemsOf(plan, dest, d), places = items.map(t => dest.places[t.place]);
@@ -17,7 +20,7 @@ export function dayPlan(plan, dest, d) {
     (n - 1) * 1440 + calcLegs(dest, q, true, plan.tickets)[0].depart, places.some(p => p.nightMarket));
   const day = buildDay(places, { start: w.start });
   const closed = places.filter(p => isClosed(plan, p, d))
-    .map(p => `${p.name} ปิดวัน${weekdayName(weekday(addDays(q.startDate, d)))} ย้ายไปวันอื่นหรือข้าม`);
+    .map(p => (inSpan(p, onDate(plan, d)) ? `${p.name} ปิดยาวช่วงนี้ ข้ามไปก่อน` : `${p.name} ปิดวัน${weekdayName(weekday(onDate(plan, d)))} ย้ายไปวันอื่นหรือข้าม`));
   const timing = dayProblems(day, items.length, w);
   return { items, places, day, window: w, timing, problems: [...closed, ...timing] };
 }
