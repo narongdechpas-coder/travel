@@ -86,7 +86,7 @@ export default function App() {
   return (
     <>
       <header className="top"><div className="wrap"><b>ไปไหนดี</b>
-        <span>รุ่นทดลอง: เที่ยวบินจาก Kiwi.com รอบรถไฟไทยจาก 12Go วันปิดกับค่าเข้ามีข้อมูลจริง 34 เมือง ค่าใช้จ่ายในไทยประมาณจากแหล่งที่มีลิงก์ ชื่อที่พักและที่เหลือยังเป็นข้อมูลสมมติ</span></div></header>
+        <span>รุ่นทดลอง: เที่ยวบินจาก Kiwi.com รอบรถไฟไทยจาก 12Go วันปิดกับค่าเข้ามีข้อมูลจริง 42 เมือง ค่าใช้จ่ายในไทยประมาณจากแหล่งที่มีลิงก์ ชื่อที่พักและที่เหลือยังเป็นข้อมูลสมมติ</span></div></header>
       <main className="wrap">
         {saveFailed && <p className="err" role="alert">บันทึกแผนลงเครื่องไม่ได้ ปิดหน้านี้แล้วแผนจะหาย ลองปิดโหมดส่วนตัวของ browser</p>}
         {gate ? <LoginPage unset={gate === 'setup'} onDone={() => setGate(null)} /> : <>

@@ -51,6 +51,10 @@
     ],
     "อุทัยธานี": [
       {"mode": "van", "from": "สถานีรถตู้หมอชิต", "to": "ท่ารถตู้อุทัยธานี", "min": 180, "fare": [190, 190], "source": "Thailandee", "url": "https://www.thailandee.com/en/transportation-thailand/bus/buses-from-uthai-thani-to-bangkok", "note": "ราคาที่พบเป็นขาเข้ากรุงเทพฯ เวลาใช้ของรถทัวร์"}
-    ]
-  }
+    ],
+  "อุดรธานี": [{"mode": "air", "to": "สนามบินอุดรธานี", "min": 80}, {"mode": "train", "from": "สถานีกลางกรุงเทพอภิวัฒน์", "to": "สถานีรถไฟอุดรธานี", "min": 490, "fare": [294, 1077], "source": "12Go", "url": "https://12go.asia/en/travel/bangkok/udon-thani"}],
+  "หนองคาย": [{"mode": "train", "from": "สถานีกลางกรุงเทพอภิวัฒน์", "to": "สถานีรถไฟหนองคาย", "min": 525, "fare": [302, 1094], "source": "12Go", "url": "https://12go.asia/en/travel/bangkok/nong-khai"}],
+  "นครพนม": [{"mode": "air", "to": "สนามบินนครพนม", "min": 80}],
+  "สกลนคร": [{"mode": "air", "to": "สนามบินสกลนคร", "min": 75}]
+}
 }

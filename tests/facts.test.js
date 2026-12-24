@@ -72,7 +72,7 @@ test('ที่เปิดเฉพาะบางวันลงแผนเ�
 
 test('ค่าใช้จ่ายจังหวัดไทยทุกแห่งมีที่มาและตรงกับตัวเลขในคำอธิบาย', () => {
   const th = DEST.filter(d => d.scope === 'th');
-  expect(th).toHaveLength(33);
+  expect(th).toHaveLength(41);
   for (const d of th) {
     expect(d.costNote, d.name).toContain(`ใช้ ${d.cost.room.toLocaleString('en-US')} บาทต่อคืน`);
     expect(d.costNote, d.name).toContain('34 บาทต่อดอลลาร์');
@@ -85,10 +85,20 @@ test('ค่าใช้จ่ายจังหวัดไทยทุกแ�
 
 test('รถทัวร์กับรถตู้ในไทยทุกแห่งมีที่มา และค่าตั๋วไปกลับตรงกับช่วงราคา', () => {
   const list = SAMPLE.filter(d => d.scope === 'th' && ['bus', 'van'].includes(d.legs[0].mode));
-  expect(list).toHaveLength(19);
+  expect(list).toHaveLength(27);
   for (const d of list) {
     expect(d.routeSource?.url, d.name).toMatch(/^https:/);
     expect(d.routeSource.checkedAt, d.name).toMatch(/^\d{4}-\d\d-\d\d$/);
     expect(d.cost.ticket, d.name).toBe(d.routeSource.fare[0] + d.routeSource.fare[1]);
   }
+});
+
+test('อีสานชุดแรก: วันปิดที่ค้นมาใช้ได้', () => {
+  // 2027-02-12 เป็นวันศุกร์
+  const days = n => [0, 1, 2, 3, 4, 5].map(d => on('2027-02-12', n, d));
+  expect(days('พิพิธภัณฑสถานแห่งชาติ บ้านเชียง')).toEqual([false, false, false, true, true, false]);
+  expect(days('ถนนคนเดินนครพนม')).toEqual([false, false, false, true, true, true]);
+  expect(days('ถนนผ้าคราม สกลนคร')).toEqual([true, false, false, true, true, true]);
+  expect(['2027-04-09', '2027-04-10', '2027-04-16', '2027-04-17'].map(s => on(s, 'ภูทอก วัดเจติยาคีรีวิหาร'))).toEqual([false, true, true, false]);
+  expect(['2027-04-30', '2027-05-01', '2027-05-31', '2027-06-01'].map(s => on(s, 'ถ้ำนาคา'))).toEqual([false, true, true, false]);
 });
