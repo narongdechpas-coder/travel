@@ -60,3 +60,4 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 10px
 .modes { margin: 14px 0 } .modes legend { font-weight: 600; margin-bottom: 6px } .modes [aria-pressed=true] { background: var(--main); color: var(--on); border-color: var(--main); font-weight: 600 }
 .flight { display: grid; gap: 6px } .flight label { font-weight: 600 } .flight select { font-weight: 400; margin-top: 4px; text-overflow: ellipsis } button:disabled { opacity: .6; cursor: default }
 .adjust { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 14px 0; display: grid; gap: 10px } .adjust label { margin: 0 } .adjust p, .adjust ul { margin: 4px 0 } .adjust .acts .go { flex-basis: 100% }
+.meal { display: flex; justify-content: space-between; align-items: center; gap: 10px } .meal a { padding: 9px 4px; flex: none; color: var(--main); font-weight: 600 }

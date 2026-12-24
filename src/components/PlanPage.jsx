@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { ROOM_TYPES, DATA_SOURCE, LIVE_NAME, LIVE_SOURCE, PEOPLE_PER_ROOM } from '../config.js';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { FREE_DAY, ROOM_TYPES, DATA_SOURCE, LIVE_NAME, LIVE_SOURCE, PEOPLE_PER_ROOM } from '../config.js';
 import { addDays, clock, duration, fullDate, longDate, money, parseClock, shortDate, todayIndex, tripDays } from '../lib/time.js';
 import { destinationCost } from '../lib/cost.js';
 import { calcLegs, returnDay } from '../lib/legs.js';
 import { pickHotels, sampleHotels } from '../lib/hotels.js';
-import { dayPlan, isClosed, moveItem, restoreItem, setTicket, skipItem } from '../lib/plan.js';
-import { BUS_URL, dayRouteUrl, eatNearUrl, navigateUrl, transitUrl } from '../lib/maps.js';
+import { dayPlan, isClosed, makePlan, moveItem, restoreItem, sameDays, setTicket, skipItem, spareDays } from '../lib/plan.js';
+import { idleAt } from '../lib/route.js';
+import { BUS_URL, cafeNearUrl, dayRouteUrl, eatInUrl, eatNearUrl, navigateUrl, transitUrl } from '../lib/maps.js';
 import { FlightPrice } from './Flight.jsx';
 import Adjust from './Adjust.jsx';
 import Pic from './Pic.jsx';
@@ -64,6 +65,8 @@ export default function PlanPage({ plan, setPlan, dest, tab, setTab, today }) {
 
 function Overview({ plan, dest, n, change, openTab, setPlan, today }) {
   const backDay = returnDay(dest, plan.query, plan.tickets);
+  const spare = useMemo(() => spareDays(plan, dest), [plan.items, plan.tickets, plan.query, dest]);
+  const fresh = useMemo(() => makePlan(dest, plan.query, plan), [plan, dest]);
   const listed = s => plan.items.filter(t => t.status === s);
   const problemDays = [...Array(n).keys()].filter(d => dayPlan(plan, dest, d).problems.length);
   const legConflict = [false, true].some(r => calcLegs(dest, plan.query, r, plan.tickets).some(l => l.conflict));
@@ -78,6 +81,9 @@ function Overview({ plan, dest, n, change, openTab, setPlan, today }) {
           return <button key={d} onClick={() => openTab(d)}><b>วันที่ {d + 1}</b><span>{text || 'วันว่าง'}</span></button>;
         })}
       </div>
+      {spare.free.length > 0 && <p className="note">แอปมีที่เที่ยวใน{dest.name} {dest.places.length} แห่ง ทริปนี้จึงมีวันว่าง {spare.free.length} วัน (วันที่ {spare.free.map(d => d + 1).join(', ')}){spare.enough
+        ? ` ถ้าลดเหลือ ${spare.enough} วัน ยังไปได้ครบเท่าเดิม` : ''}</p>}
+      {!sameDays(plan, fresh) && todayIndex(plan.query, today) <= 0 && <button onClick={() => change(fresh, 'จัดวันใหม่แล้ว')}>จัดวันให้ใหม่ วันละ 2 ถึง 3 แห่ง</button>}
       {[['reserve', 'ที่สำรอง'], ['skip', 'ข้ามไว้']].map(([s, label]) => listed(s).length > 0 &&
         <p className="note" key={s}>{label}: {listed(s).map(t => `${dest.places[t.place].name} (${s === 'reserve' ? `${reserveText(t)}, ` : ''}วันที่ ${t.day + 1})`).join(', ')} เอากลับได้ที่ปุ่ม "แก้แผน" ของวันนั้น</p>)}
       {n > 1 && <Hotels {...{ plan, dest, change, today }} nights={n - 1} />}
@@ -116,7 +122,7 @@ function Hotels({ plan, dest, change, nights, today }) {
 }
 
 function Day({ plan, dest, d, n, change, editing, setEditing, isToday }) {
-  const { items, places, day, problems } = dayPlan(plan, dest, d);
+  const { items, places, day, free, problems } = dayPlan(plan, dest, d);
   const backDay = returnDay(dest, plan.query, plan.tickets), shift = (n - 1 - backDay) * 1440;
   // ขากลับแสดงในวันที่รถออก เวลาจึงนับจากวันนั้น
   const legs = r => calcLegs(dest, plan.query, r, plan.tickets).map(l => (r ? { ...l, depart: l.depart + shift, arrive: l.arrive + shift } : l));
@@ -130,8 +136,10 @@ function Day({ plan, dest, d, n, change, editing, setEditing, isToday }) {
       <div className="dayhead"><h2>วันที่ {d + 1} {longDate(addDays(plan.query.startDate, d))}</h2>
         <button aria-pressed={editing} onClick={() => setEditing(!editing)}>{editing ? 'เสร็จแล้ว' : 'แก้แผน'}</button></div>
       {d === 0 && legList(false)}
-      {day && <Timeline {...{ day, home, problems }} href={dayRouteUrl(places.map(p => p.name), isToday)} />}
-      {!shown.length && d > 0 && d < backDay && <p className="empty">วันว่าง ย้ายสถานที่จากวันอื่นมาใส่ได้ที่ปุ่ม "แก้แผน" ของวันนั้น</p>}
+      {day && <Timeline {...{ day, home, problems, free }} city={dest.name} href={dayRouteUrl(places.map(p => p.name), isToday)} />}
+      {!items.length && free.after.to - free.after.from >= FREE_DAY && <div className="route"><h3>ยังไม่มีที่เที่ยว</h3>
+        <p>ว่าง {clock(free.after.from)} ถึง {clock(free.after.to)} ย้ายที่เที่ยวจากวันอื่นมาใส่ได้ที่ปุ่ม "แก้แผน" ของวันนั้น</p>
+        <Slots slots={free.after.slots} city={dest.name} /></div>}
       {shown.map(t => {
         const p = dest.places[t.place], on = t.status === 'in';
         return (
@@ -154,19 +162,29 @@ function Day({ plan, dest, d, n, change, editing, setEditing, isToday }) {
   );
 }
 
-function Timeline({ day, home, problems, href }) {
+const MEAL = { lunch: 'มื้อเที่ยง', cafe: 'พักคาเฟ่', dinner: 'มื้อเย็น' };
+// ช่วงกินและพัก ให้หาร้านเองใน Google Maps near = ชื่อสถานที่ ไม่มี = หาในเมือง
+function Slots({ slots, near, city }) {
+  const link = k => (near ? (k === 'cafe' ? cafeNearUrl : eatNearUrl)(near) : eatInUrl(k === 'cafe' ? 'คาเฟ่' : 'ร้านอาหาร', city));
+  return slots.map(s => <p className="meal" key={s.kind}><span><b>{clock(s.from)} &gt; {clock(s.to)}</b> {MEAL[s.kind]}</span>
+    <a href={link(s.kind)} target="_blank" rel="noopener">{s.kind === 'cafe' ? 'หาคาเฟ่' : 'หาร้าน'}</a></p>);
+}
+const breaksOf = s => ['lunch', 'cafe', 'dinner'].filter(k => s[k]).map(kind => ({ kind, ...s[kind] }));
+
+function Timeline({ day, home, problems, href, free, city }) {
   return (
     <div className="route">
       <h3>เส้นทางวันนี้</h3>
       <ol>
         {day.stops.map((s, i) => {
-          const next = day.stops[i + 1], free = s.depart - (s.lunch?.to ?? s.end);
+          const next = day.stops[i + 1], breaks = breaksOf(s), idle = idleAt(s);
           return (
             <li key={i} className={s.home ? 'home' : ''}>
               <b>{s.home ? home : s.place.name}</b>
-              {s.place && <small>อยู่ {clock(s.arrive)} ถึง {clock(s.end)}{s.eatHere && ' กินมื้อเที่ยงที่นี่'}</small>}
-              {s.lunch && <p className="hot">{clock(s.lunch.from)} &gt; {clock(s.lunch.to)} พักกินข้าว</p>}
-              {free >= 30 && <small>เวลาว่างก่อนออก {duration(free)}</small>}
+              {s.place && <small>อยู่ {clock(s.arrive)} ถึง {clock(s.end)}{s.eatHere && ' กินมื้อเที่ยงที่นี่'}{s.dinnerHere && ' กินมื้อเย็นที่นี่'}</small>}
+              {s.home && <Slots slots={(i ? free.after : free.before).slots} city={city} />}
+              {s.place && <Slots slots={breaks} near={s.place.name} />}
+              {idle >= 30 && <small>เวลาว่างรวม {duration(idle)} ก่อนไปที่ถัดไป</small>}
               {next && <p><b>{clock(s.depart)} &gt; {clock(next.arrive)}</b> เดินทาง {duration(s.drive)}</p>}
             </li>);
         })}

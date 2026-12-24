@@ -127,7 +127,8 @@
      "Time Out",
      "https://www.timeout.com/bangkok/news/thailand-famous-maya-bay-reopens-092926"
     ]
-   ]
+   ],
+   "open": null
   },
   "วัดภูมินทร์": {
    "closed": "เปิดทุกวัน",
@@ -212,7 +213,8 @@
      "Thai Holiday Guide",
      "https://www.thaiholidayguide.com/attraction/wat-ton-laeng/"
     ]
-   ]
+   ],
+   "open": null
   },
   "Kenrokuen": {
    "closed": "ไม่มีวันหยุดประจำ",
@@ -223,6 +225,12 @@
     [
      "เว็บทางการ",
      "https://shiro-niwa.pref.ishikawa.lg.jp/kenrokuen-garden/e/info.html"
+    ]
+   ],
+   "open": [
+    [
+     480,
+     1020
     ]
    ]
   },
@@ -1003,7 +1011,8 @@
      "Thai Holiday Guide",
      "https://www.thaiholidayguide.com/attraction/hat-mae-ramphueng/"
     ]
-   ]
+   ],
+   "open": null
   },
   "เกาะเสม็ด": {
    "closed": null,
@@ -1151,7 +1160,8 @@
      "Thai Holiday Guide",
      "https://www.thaiholidayguide.com/visit/phuket-town/"
     ]
-   ]
+   ],
+   "open": null
   },
   "วัดฉลอง": {
    "closed": "เปิดทุกวัน",
@@ -1462,7 +1472,8 @@
      "Thai Holiday Guide",
      "https://www.thaiholidayguide.com/attraction/laplae-museum/"
     ]
-   ]
+   ],
+   "open": null
   },
   "เขื่อนสิริกิติ์": {
    "closed": "เปิดทุกวัน",
@@ -1554,7 +1565,8 @@
      "ผู้จัดการออนไลน์",
      "https://mgronline.com/travel/detail/9690000057316"
     ]
-   ]
+   ],
+   "open": null
   },
   "บึงสีไฟ": {
    "closed": "เปิดทุกวัน",
@@ -2199,6 +2211,12 @@
     [
      "ไทยรัฐ",
      "https://www.thairath.co.th/lifestyle/travel/2930347"
+    ]
+   ],
+   "open": [
+    [
+     360,
+     1080
     ]
    ]
   },

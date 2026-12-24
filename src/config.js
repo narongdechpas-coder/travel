@@ -22,6 +22,10 @@ export const DAY_END_NIGHT_MARKET = 1320; // A7 22:00
 export const BACK_BEFORE_RETURN = 30; // A7
 export const PLACES_PER_DAY = 4; // A7
 export const LUNCH = { from: 690, to: 870, min: 60, eatHereBefore: 810 }; // A7 11:30-14:30, 13:30
+export const CAFE = { from: 870, to: 990, min: 45, afterLunch: 60 }; // พักคาเฟ่ เริ่มได้ 14:30-16:30
+export const DINNER = { from: 1080, last: 1050, min: 60 }; // มื้อเย็น 18:00 ถ้าออกจากที่สุดท้ายหลัง 17:30 กินแถวนั้นเลย
+export const EVENING_FROM = 960; // ที่ที่ควรไปตอนเย็น ไปถึงราว 16:00
+export const FREE_DAY = 180; // เหลือเวลาตั้งแต่ 3 ชม. แต่ไม่มีที่เที่ยว = วันว่าง
 
 export const STYLES = ['คาเฟ่', 'เมืองเก่า', 'ตลาดนัด', 'ธรรมชาติ', 'ทะเล', 'ศิลปะ'];
 export const SLOTS = ['เช้า', 'บ่าย', 'ค่ำ'];

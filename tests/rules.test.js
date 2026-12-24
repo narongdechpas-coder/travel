@@ -136,10 +136,9 @@ describe('L2 งบ', () => {
 });
 
 describe('S3 แผนรายวัน', () => {
-  test('ทุกที่ ทุกช่วงเวลา 2-7 และ 30 วัน ไม่มีวันที่ผิด L6 เวลาไม่ย้อน และไม่มีสถานที่หาย', () => {
+  test.each(['2027-02-13', '2027-02-14', '2027-02-15', '2027-02-16', '2027-02-18', '2027-03-13'])('ทุกที่ ทุกช่วงเวลา กลับ %s ไม่มีวันที่ผิด L6 เวลาไม่ย้อน และไม่มีสถานที่หาย', endDate => {
     let plans = 0, reserved = 0;
-    for (const d of DEST) for (const departSlot of ['เช้า', 'บ่าย', 'ค่ำ']) for (const returnSlot of ['เช้า', 'บ่าย', 'ค่ำ'])
-      for (const endDate of ['2027-02-13', '2027-02-14', '2027-02-15', '2027-02-16', '2027-02-18', '2027-03-13']) {
+    for (const d of DEST) for (const departSlot of ['เช้า', 'บ่าย', 'ค่ำ']) for (const returnSlot of ['เช้า', 'บ่าย', 'ค่ำ']) {
         const q = { ...Q, departSlot, returnSlot, endDate }, p = makePlan(d, q);
         expect(p.items).toHaveLength(d.places.length);
         reserved += p.items.filter(t => t.status === 'reserve').length; plans++;
@@ -153,13 +152,13 @@ describe('S3 แผนรายวัน', () => {
           day.stops.slice(1).forEach((s, k) => {
             const prev = day.stops[k];
             expect(s.arrive).toBe(prev.depart + prev.drive);
-            if (prev.end) expect(prev.depart).toBeGreaterThanOrEqual(prev.lunch?.to ?? prev.end);
+            if (prev.end) expect(prev.depart).toBeGreaterThanOrEqual(Math.max(...['lunch', 'cafe', 'dinner'].map(k => prev[k]?.to ?? prev.end)));
           });
           expect(day.stops.filter(s => s.lunch || s.eatHere).length).toBeLessThanOrEqual(1);
         }
       }
-    expect(plans).toBe(62 * 9 * 6);
-    expect(reserved).toBeGreaterThan(0);
+    expect(plans).toBe(62 * 9);
+    if (endDate === '2027-02-13') expect(reserved).toBeGreaterThan(0);
   });
   test('ที่ที่ใช้ทั้งวันได้วันของตัวเอง ไม่หลุดเป็นที่สำรอง', () => {
     expect(makePlan(by('กระบี่'), Q).items.every(t => t.status === 'in')).toBe(true);
