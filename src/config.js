@@ -40,6 +40,7 @@ export const AIRPORTS = {
   สนามบินขอนแก่น: 'KKC', สนามบินภูเก็ต: 'HKT', สนามบินตรัง: 'TST', สนามบินนครศรีธรรมราช: 'NST', สนามบินฟุกุโอกะ: 'FUK',
   'สนามบิน Chubu Centrair': 'NGO', สนามบินโหน่ยบ่าย: 'HAN', สนามบินเลียนเคือง: 'DLI', สนามบินวัตไต: 'VTE', สนามบินปากเซ: 'PKZ',
   'สนามบิน KLIA': 'KUL', สนามบินน่าน: 'NNT', สนามบินเลย: 'LOE', สนามบินตราด: 'TDX',
+  สนามบินอุดรธานี: 'UTH', สนามบินนครพนม: 'KOP', สนามบินสกลนคร: 'SNO',
 };
 export const HOME_AIRPORTS = { BKK: 'สนามบินสุวรรณภูมิ', DMK: 'สนามบินดอนเมือง' };
 // ช่วงเวลาที่ใช้ค้นเที่ยวบิน: ขาไปดูเวลาออก ขากลับดูเวลาถึงกรุงเทพฯ
@@ -50,6 +51,7 @@ export const STATIONS = {
   เชียงใหม่: 'Chiang Mai', ขอนแก่น: 'Khon Kaen', อุบลราชธานี: 'Ubon Ratchathani', ตรัง: 'Trang',
   นครศรีธรรมราช: 'Nakhon Si Thammarat', นครราชสีมา: 'Nakhon Ratchasima', อยุธยา: 'Ayutthaya',
   ลำพูน: 'Lamphun', ลำปาง: 'Lampang', แพร่: 'Phrae', อุตรดิตถ์: 'Uttaradit', พิษณุโลก: 'Phitsanulok', นครสวรรค์: 'Nakhon Sawan',
+  อุดรธานี: 'Udon Thani', หนองคาย: 'Nong Khai',
 };
 // สถานีที่ 12Go เรียกคนละชื่อกับจังหวัด
 export const STATION_NAMES = { ลำปาง: 'นครลำปาง', แพร่: 'เด่นชัย' };
@@ -58,3 +60,7 @@ export const LIVE_NAME = { air: 'เที่ยวบิน', train: 'รอบ
 export const LIVE_SOURCE = { air: { name: 'Kiwi.com', url: 'https://www.kiwi.com/' }, train: { name: '12Go', url: 'https://12go.asia/th' } };
 // ค้นเที่ยวบินและรอบรถไฟรวมกันได้กี่ครั้งต่อเดือน (A11 สมมติไว้ รอแจ็คยืนยัน)
 export const CAPS = { live: 1000 };
+// Claude API: เพดานเงินต่อเดือน (แจ็คยืนยัน 24 ธ.ค. 2026) และวงเงินที่กันไว้ก่อนเรียกแต่ละครั้ง
+// price = ดอลลาร์ต่อ 1 ล้าน token ถ้าโมเดลสำรองตอบแทน คิดราคาสูงกว่าไว้ก่อน
+export const AI = { model: 'claude-opus-5-6', capUsd: 5, holdUsd: 0.2, maxTokens: 4000, timeoutMs: 45000, textMax: 200,
+  price: { in: 4, out: 20 }, otherPrice: { in: 5, out: 25 } };

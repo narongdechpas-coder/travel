@@ -7,6 +7,7 @@ import { pickHotels, sampleHotels } from '../lib/hotels.js';
 import { dayPlan, isClosed, moveItem, restoreItem, setTicket, skipItem } from '../lib/plan.js';
 import { BUS_URL, dayRouteUrl, eatNearUrl, navigateUrl, transitUrl } from '../lib/maps.js';
 import { FlightPrice } from './Flight.jsx';
+import Adjust from './Adjust.jsx';
 import Pic from './Pic.jsx';
 import { PlaceInfo } from './PlaceInfo.jsx';
 
@@ -48,6 +49,7 @@ export default function PlanPage({ plan, setPlan, dest, tab, setTab, today }) {
           </button>))}
       </div>
 
+      <div hidden={tab >= 0}><Adjust {...{ plan, dest, change }} /></div>
       <div role="tabpanel" id="tabpanel" aria-labelledby={`tab${tab}`}>
         {tab < 0
           ? <Overview {...{ plan, dest, n, change, openTab, setPlan, today }} />

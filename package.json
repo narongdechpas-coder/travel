@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@fontsource-variable/anuphan": "^5.3.1",
     "@netlify/blobs": "^11.1.15",
     "react": "^19.3.1",

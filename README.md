@@ -30,6 +30,8 @@
 | `src/lib/routes.js` | วิธีเดินทางของแต่ละที่ และใส่เที่ยวบินจริงลงในงบกับเวลา |
 | `src/lib/api.js` | รับคำขอ `/api` ฝั่ง server ใช้ผ่าน `netlify/functions` |
 | `src/lib/guard.js` | รหัสผ่าน และ L12 ตัวนับการค้นต่อเดือนใน Netlify Blobs เพดานอยู่ที่ `CAPS` ใน `src/config.js` |
+| `src/lib/ai.js` | เรียก Claude API ฝั่ง server เพดานเงินต่อเดือนอยู่ที่ `AI` ใน `src/config.js` key อยู่ใน environment variable `ANTHROPIC_API_KEY` |
+| `src/lib/adjust.js` | เอาการแก้ที่ AI เสนอมาใส่แผน และถอนข้อที่ทำให้เวลาไม่พอหรือตรงวันปิด |
 | `src/lib/flightSearch.js` | ค้นเที่ยวบิน |
 | `src/data/photos.json` | รูปสถานที่จาก Wikimedia Commons พร้อมชื่อผู้ถ่ายและ license ไฟล์อยู่ใน `public/photos` |
 | `src/lib/trains.js` | ค้นรอบรถไฟไทยและจับคู่ขาไปขากลับ |
@@ -37,7 +39,7 @@
 | `src/lib/route.js` | L6, L7, L8 ตารางของวันและมื้อเที่ยง |
 | `src/lib/plan.js` | สร้าง ย้าย ข้าม ใส่เวลาตั๋ว และเลี่ยงวันปิด |
 | `src/lib/hotels.js` | L9 ที่พัก 3 แห่ง |
-| `src/data/destinations.json` | 54 ที่เที่ยว 33 จังหวัดไทยมี `costNote` บอกที่มาของค่าห้อง อาหาร รถ และค่าเข้า และ `routeSource` บอกที่มาของค่ารถทัวร์กับรถตู้ ต่างประเทศ 21 ที่ยังสมมติทั้งหมด |
-| `src/data/facts.json` | วันปิด เวลา ค่าเข้า และรีวิวจริง 136 แห่งใน 34 เมือง พร้อมลิงก์ที่มา ทับข้อมูลสมมติผ่าน `src/data/index.js` |
+| `src/data/destinations.json` | 62 ที่เที่ยว 41 จังหวัดไทยมี `costNote` บอกที่มาของค่าห้อง อาหาร รถ และค่าเข้า และ `routeSource` บอกที่มาของค่ารถทัวร์กับรถตู้ ต่างประเทศ 21 ที่ยังสมมติทั้งหมด |
+| `src/data/facts.json` | วันปิด เวลา ค่าเข้า และรีวิวจริง 168 แห่งใน 42 เมือง พร้อมลิงก์ที่มา ทับข้อมูลสมมติผ่าน `src/data/index.js` |
 
 แผนเก็บใน browser ของเครื่องนั้น 1 แผน ล้างข้อมูล browser แล้วแผนจะหาย
