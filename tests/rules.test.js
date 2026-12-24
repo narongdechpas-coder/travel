@@ -158,7 +158,7 @@ describe('S3 แผนรายวัน', () => {
           expect(day.stops.filter(s => s.lunch || s.eatHere).length).toBeLessThanOrEqual(1);
         }
       }
-    expect(plans).toBe(41 * 9 * 6);
+    expect(plans).toBe(54 * 9 * 6);
     expect(reserved).toBeGreaterThan(0);
   });
   test('ที่ที่ใช้ทั้งวันได้วันของตัวเอง ไม่หลุดเป็นที่สำรอง', () => {

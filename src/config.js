@@ -49,7 +49,10 @@ export const FLIGHT_STALE_HOURS = 24; // เก่ากว่านี้ให
 export const STATIONS = {
   เชียงใหม่: 'Chiang Mai', ขอนแก่น: 'Khon Kaen', อุบลราชธานี: 'Ubon Ratchathani', ตรัง: 'Trang',
   นครศรีธรรมราช: 'Nakhon Si Thammarat', นครราชสีมา: 'Nakhon Ratchasima', อยุธยา: 'Ayutthaya',
+  ลำพูน: 'Lamphun', ลำปาง: 'Lampang', แพร่: 'Phrae', อุตรดิตถ์: 'Uttaradit', พิษณุโลก: 'Phitsanulok', นครสวรรค์: 'Nakhon Sawan',
 };
+// สถานีที่ 12Go เรียกคนละชื่อกับจังหวัด
+export const STATION_NAMES = { ลำปาง: 'นครลำปาง', แพร่: 'เด่นชัย' };
 export const LIVE_NAME = { air: 'เที่ยวบิน', train: 'รอบรถไฟ' };
 // แหล่งของเที่ยวบินและรอบรถไฟจริง
 export const LIVE_SOURCE = { air: { name: 'Kiwi.com', url: 'https://www.kiwi.com/' }, train: { name: '12Go', url: 'https://12go.asia/th' } };

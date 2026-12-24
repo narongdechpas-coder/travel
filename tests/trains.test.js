@@ -79,3 +79,15 @@ test('12Go สะดุดครั้งเดียวให้ลองให
     expect((await ask(ok, async () => bad())).status).toBe(502);
   }
 }, 20000);
+test('จังหวัดที่ชื่อสถานีไม่ตรงชื่อจังหวัดยังหารอบเจอ', async () => {
+  const go = (to, town) => ask(ok.replace('Trang', to), async (_, o) => { const a = JSON.parse(o.body).params.arguments;
+    const swap = l => l.map(x => ({ ...x, from: { name: x.from.name === 'ตรัง' ? town : x.from.name }, to: { name: x.to.name === 'ตรัง' ? town : x.to.name } }));
+    return say({ status: 'ok', resolved_from: place(a.from), resolved_to: place(a.to), link, departures: swap(a.from === 'Bangkok' ? OUT : [EVE]) }); });
+  for (const [to, town] of [['Lampang', 'นครลำปาง'], ['Phrae', 'เด่นชัย']]) {
+    const r = await (await go(to, town)).json();
+    expect([r.outs.length, r.backs.length], to).toEqual([2, 1]);
+  }
+  expect((await (await go('Lampang', 'ห้างฉัตร')).json()).outs).toEqual([]);
+  const d = withFlight(by('แพร่'), pairTrains(await (await go('Phrae', 'เด่นชัย')).json()).trip, Q);
+  expect(calcLegs(d, Q).map(l => [l.from, l.to])).toEqual([['สถานีกลางกรุงเทพอภิวัฒน์', 'สถานีรถไฟเด่นชัย'], ['สถานีรถไฟเด่นชัย', 'ตัวเมืองแพร่']]);
+});

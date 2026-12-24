@@ -38,8 +38,8 @@ export default function PlanPage({ plan, setPlan, dest, tab, setTab, today }) {
       <h1>{dest.name} {n} วัน</h1>
       <p>{cost.total === null ? <span className="hot">งบยังไม่ครบ ขาด{cost.missing.join(' ')}</span>
         : <>ราว {money(cost.total)} บาทต่อคน {diff < 0 ? <span className="hot">เกิน {money(-diff)}</span> : `เหลือ ${money(diff)}`}</>}</p>
-      <p className="note">{longDate(q.startDate)} ถึง {longDate(q.endDate)}{plan.flight ? ` ${LIVE_NAME[dest.legs[0].mode]}จาก ${LIVE_SOURCE[dest.legs[0].mode].name} ส่วนอื่น` : ' '}ประมาณการ ที่มา: {dest.routeSource && `ค่ารถจาก ${dest.routeSource.name} นอกนั้น`}{DATA_SOURCE}</p>
-      {plan.flight && dest.legs.length > 1 && <p className="hot">งบนี้ยังไม่รวมค่า{dest.legs.slice(1).map(l => l.label).join(' และ')}จากสนามบิน</p>}
+      <p className="note">{longDate(q.startDate)} ถึง {longDate(q.endDate)}{plan.flight ? ` ${LIVE_NAME[dest.legs[0].mode]}จาก ${LIVE_SOURCE[dest.legs[0].mode].name} ส่วนอื่น` : ' '}ประมาณการ ที่มา: {dest.routeSource && `ค่ารถจาก ${dest.routeSource.name} นอกนั้น`}{dest.costNote ? 'ตามวิธีคิดในหน้าเลือกที่เที่ยว' : DATA_SOURCE}</p>
+      {plan.flight && dest.legs.length > 1 && <p className="hot">งบนี้ยังไม่รวมค่า{dest.legs.slice(1).map(l => l.label).join(' และ')}จาก{dest.legs[0].to}</p>}
 
       <div className="tabs" role="tablist" aria-label="วันของทริป" ref={tabs}>
         {[-1, ...Array(n).keys()].map(d => (

@@ -30,6 +30,27 @@
     "อยุธยา": [
       { "mode": "train", "from": "สถานีกลางกรุงเทพอภิวัฒน์", "to": "สถานีรถไฟอยุธยา", "min": 65, "fare": [20, 20], "source": "Visit Thailand Today", "url": "https://www.visitthailandtoday.com/guides/bangkok-to-ayutthaya" }],
     "ระยอง": [
-      { "mode": "van", "from": "กรุงเทพฯ (เช็กจุดขึ้นรถ)", "to": "ระยอง", "min": 210, "fare": [220, 220], "source": "12Go", "url": "https://12go.asia/en/operator/rayong-tour" }]
+      { "mode": "van", "from": "กรุงเทพฯ (เช็กจุดขึ้นรถ)", "to": "ระยอง", "min": 210, "fare": [220, 220], "source": "12Go", "url": "https://12go.asia/en/operator/rayong-tour" }],
+    "ลำพูน": [
+      {"mode": "bus", "from": "สถานีขนส่งหมอชิต 2", "to": "สถานีขนส่งลำพูน", "min": 525, "fare": [475, 594], "source": "BusOnlineTicket", "url": "https://www.busonlineticket.co.th/booking/bangkok-to-lamphun-bus-tickets", "note": "บางคันไปลงอำเภอลี้ ไม่เข้าเมือง เช็กจุดลงก่อน"}
+    ],
+    "ลำปาง": [
+      {"mode": "bus", "from": "สถานีขนส่งหมอชิต 2", "to": "สถานีขนส่งลำปาง", "min": 480, "fare": [457, 711], "source": "BusOnlineTicket", "url": "https://www.busonlineticket.co.th/booking/bangkok-to-lampang-bus-tickets"}
+    ],
+    "อุตรดิตถ์": [
+      {"mode": "bus", "from": "สถานีขนส่งหมอชิต 2", "to": "สถานีขนส่งอุตรดิตถ์", "min": 360, "fare": [392, 422], "source": "BusOnlineTicket", "url": "https://www.busonlineticket.co.th/booking/bangkok-to-uttaradit-bus-tickets"}
+    ],
+    "พิษณุโลก": [
+      {"mode": "bus", "from": "สถานีขนส่งหมอชิต 2", "to": "สถานีขนส่งพิษณุโลก", "min": 345, "fare": [380, 650], "source": "Rome2Rio", "url": "https://www.rome2rio.com/s/Bangkok-Mochit-Bus-Terminal/Phitsanulok"}
+    ],
+    "พิจิตร": [
+      {"mode": "train", "from": "สถานีกลางกรุงเทพอภิวัฒน์", "to": "สถานีรถไฟพิจิตร", "min": 339, "fare": [110, 1200], "source": "Rome2Rio", "url": "https://www.rome2rio.com/s/Bangkok-Mochit-Bus-Terminal/Phichit", "note": "12Go ไม่มีรอบให้ดึง เช็กขบวนกับการรถไฟก่อน"}
+    ],
+    "นครสวรรค์": [
+      {"mode": "bus", "from": "สถานีขนส่งหมอชิต 2", "to": "สถานีขนส่งนครสวรรค์", "min": 180, "fare": [194, 227], "source": "redBus", "url": "https://www.redbus.com/bus-ticket/bangkok-to-nakhon-sawan"}
+    ],
+    "อุทัยธานี": [
+      {"mode": "van", "from": "สถานีรถตู้หมอชิต", "to": "ท่ารถตู้อุทัยธานี", "min": 180, "fare": [190, 190], "source": "Thailandee", "url": "https://www.thailandee.com/en/transportation-thailand/bus/buses-from-uthai-thani-to-bangkok", "note": "ราคาที่พบเป็นขาเข้ากรุงเทพฯ เวลาใช้ของรถทัวร์"}
+    ]
   }
 }

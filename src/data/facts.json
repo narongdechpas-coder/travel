@@ -1253,6 +1253,774 @@
      "https://www.thaiholidayguide.com/attraction/hat-khanom-mu-kothale-tai-national-park/"
     ]
    ]
+  },
+  "วัดพระธาตุหริภุญชัย": {
+   "closed": "เปิดทุกวัน",
+   "hours": "6.30–17.00 น. (บางเว็บบอก 6.00–18.00 น.)",
+   "entry": null,
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/4-Lamphun/262-Wat-Phra-That-Hariphunchai.html"
+    ],
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-phra-that-hariphunchai/"
+    ]
+   ]
+  },
+  "พิพิธภัณฑสถานแห่งชาติหริภุญไชย": {
+   "closed": "ปิดวันจันทร์ อังคาร และวันหยุดนักขัตฤกษ์",
+   "closedDays": [
+    1,
+    2
+   ],
+   "hours": "9.00–16.00 น.",
+   "entry": "ต่างชาติ 100 บาท ไม่พบราคาคนไทย",
+   "sources": [
+    [
+     "อบจ.ลำพูน",
+     "https://travel.lamphunpao.go.th/en/tourist-attraction/at54qkvv24joeedptt907i9w"
+    ],
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/hariphunchai-national-museum/"
+    ]
+   ]
+  },
+  "วัดจามเทวี": {
+   "closed": "เปิดทุกวัน",
+   "hours": "6.00–18.00 น. (บางเว็บบอกถึง 21.00 น.)",
+   "entry": "ฟรี",
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/4-Lamphun/260-Wat-Chamthewi.html"
+    ],
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-cham-thewi/"
+    ]
+   ]
+  },
+  "อุทยานแห่งชาติดอยขุนตาล": {
+   "closed": "ปี 2569 ปิด 1 มี.ค. ถึง 30 เม.ย. ปี 2570 ยังไม่พบประกาศ",
+   "hours": "8.00–18.00 น. (บางเว็บบอกเปิด 6.00 น.)",
+   "entry": "คนไทย 20 บาท ต่างชาติ 100 บาท",
+   "tip": "ถ้าไปช่วง มี.ค. ถึง เม.ย. โทรถามอุทยานก่อน",
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/4-Lamphun/286-Doi-Khun-Tan-National-Park.html"
+    ],
+    [
+     "Naturekub",
+     "https://naturekub.com/%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99/doi-khun-tan/"
+    ]
+   ]
+  },
+  "วัดพระธาตุลำปางหลวง": {
+   "closed": "เปิดทุกวัน",
+   "hours": "7.30–17.00 น.",
+   "entry": "คนไทยฟรี ต่างชาติ 40 บาท",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-phrathat-lampang-luang/"
+    ],
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/3-Lampang/2228-Wat-Phra-That-Lampang-Luang.html"
+    ]
+   ]
+  },
+  "วัดเฉลิมพระเกียรติพระจอมเกล้าราชานุสรณ์": {
+   "closed": "เปิดทุกวัน",
+   "hours": "7.30–16.00 น.",
+   "entry": null,
+   "tip": "รถส่วนตัวขึ้นไม่ได้ ต้องต่อรถของวัดแล้วเดินขึ้นช่วงสุดท้าย ไม่พบราคาค่ารถล่าสุด",
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/3-Lampang/6260-Wat-Chaloem-Phra-Kiat-Phrachomklao-Rachanuson.html"
+    ]
+   ]
+  },
+  "อุทยานแห่งชาติแจ้ซ้อน": {
+   "closed": "เปิดทุกวัน",
+   "hours": "6.00–18.00 น.",
+   "entry": null,
+   "tip": "ปิด 2 เส้นทางเดินป่าถึงสิ้น ม.ค. 2570 หลังพบรอยเท้าเสือ มีค่าเข้าแต่ไม่พบราคาที่ยืนยันได้",
+   "sources": [
+    [
+     "Visit Thailand Today",
+     "https://www.visitthailandtoday.com/activities-tours/chiang-mai/chae-son-national-park"
+    ],
+    [
+     "ข่าวสด",
+     "https://www.khaosod.co.th/around-thailand/news_10511110"
+    ]
+   ]
+  },
+  "กาดกองต้า": {
+   "closed": "เปิดเฉพาะเสาร์ อาทิตย์",
+   "closedDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hours": "17.00–22.00 น. (บางเว็บบอกเริ่ม 16.00 น.)",
+   "entry": null,
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/de/3-ลำปาง/2217-กาดกองต้า.html"
+    ],
+    [
+     "Wanderlog",
+     "https://wanderlog.com/place/details/2457864"
+    ]
+   ]
+  },
+  "วัดพระธาตุช่อแฮ": {
+   "closed": "เปิดทุกวัน",
+   "hours": "6.00–18.00 น.",
+   "entry": "ฟรี",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-phra-that-cho-hae/"
+    ]
+   ]
+  },
+  "คุ้มเจ้าหลวงเมืองแพร่": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.30–16.30 น.",
+   "entry": "ฟรี",
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/8-Phrae/698-Khum-Chao-Luang.html"
+    ],
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/visit/phrae/"
+    ]
+   ]
+  },
+  "บ้านวงศ์บุรี": {
+   "closed": "ข้อมูลไม่ตรงกัน บางเว็บบอกปิดวันอาทิตย์",
+   "hours": "9.00–16.00 น. (บางเว็บบอกถึง 17.00 น.)",
+   "entry": "30 บาท (บางเว็บบอก 20 บาท)",
+   "tip": "ถ้าไปวันอาทิตย์ โทรถามก่อน",
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/8-Phrae/520-Ban-Wongburi.html"
+    ],
+    [
+     "Thailandee",
+     "https://www.thailandee.com/en/visit-thailand/vongburi-house-phrae-234"
+    ]
+   ]
+  },
+  "วนอุทยานแพะเมืองผี": {
+   "closed": null,
+   "hours": null,
+   "entry": "ข้อมูลไม่ตรงกัน มีทั้งฟรี และคนไทย 20 บาท ต่างชาติ 100 บาท",
+   "tip": "ไม่มีรถสาธารณะถึงทางเข้า",
+   "sources": [
+    [
+     "Thailandee",
+     "https://www.thailandee.com/en/visit-thailand/phae-muang-phi-forest-park-phrae-454"
+    ],
+    [
+     "Wanderlog",
+     "https://wanderlog.com/place/details/2033339/phae-mueang-phi-forest-park"
+    ]
+   ]
+  },
+  "วัดพระแท่นศิลาอาสน์": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.00–17.00 น.",
+   "entry": "ฟรี",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-phra-thaen-sila-at/"
+    ]
+   ]
+  },
+  "เมืองลับแล": {
+   "closed": "เปิดทุกวัน",
+   "hours": "พิพิธภัณฑ์ 8.30–17.30 น.",
+   "entry": "ฟรี",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/laplae-museum/"
+    ]
+   ]
+  },
+  "เขื่อนสิริกิติ์": {
+   "closed": "เปิดทุกวัน",
+   "hours": "6.00–18.00 น.",
+   "entry": null,
+   "sources": [
+    [
+     "TrueID Travel",
+     "https://travel.trueid.net/detail/aYvmmEbpmb8B"
+    ]
+   ]
+  },
+  "ภูสอยดาว": {
+   "closed": "ลานสนปิดราว 11 ม.ค. ถึง 30 มิ.ย. (อิงรอบปี 2568 ปี 2570 ยังไม่พบประกาศ)",
+   "closedSpans": [
+    [
+     "01-11",
+     "06-30"
+    ]
+   ],
+   "hours": null,
+   "entry": "คนไทย 40 บาท ต่างชาติ 200 บาท",
+   "tip": "ขึ้นลานสนควรค้างคืน ในแผนนี้เผื่อเวลาแค่ช่วงตีนเขา",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/phu-soi-dao-national-park/"
+    ],
+    [
+     "ผู้จัดการออนไลน์",
+     "https://mgronline.com/uptodate/detail/9680000061889"
+    ]
+   ]
+  },
+  "วัดพระศรีรัตนมหาธาตุ พิษณุโลก": {
+   "closed": "เปิดทุกวัน",
+   "hours": "6.30–18.00 น. (บางเว็บบอกเปิด 6.00 น. หรือปิด 20.00 น.)",
+   "entry": "คนไทยไม่พบว่าเก็บค่าเข้า บางเว็บบอกต่างชาติ 40 บาท",
+   "tip": "พิพิธภัณฑ์ในวัดเปิดคนละวัน โทรถามก่อน",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-phra-si-rattana-mahathat-wat-yai-phitsanulok/"
+    ],
+    [
+     "Renown Travel",
+     "https://www.renown-travel.com/temples/wat-phra-si-rattana-mahathat.html"
+    ]
+   ]
+  },
+  "พิพิธภัณฑ์พื้นบ้านจ่าทวี": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.30–16.30 น.",
+   "entry": "ผู้ใหญ่ 50 บาท เด็ก 25 บาท",
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/28-Phitsanulok/767-Sergeant-Thawee-Folk-Museum.html"
+    ]
+   ]
+  },
+  "น้ำตกแก่งซอง": {
+   "closed": "เปิดทุกวัน",
+   "hours": "7.00–18.00 น.",
+   "entry": "ราว 40 บาท (เว็บระบุว่าเป็นค่าประมาณ)",
+   "tip": "หน้าฝนน้ำแรง",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/namtok-kaeng-song/"
+    ]
+   ]
+  },
+  "อุทยานแห่งชาติภูหินร่องกล้า": {
+   "closed": "เปิดตลอดปี",
+   "hours": "ศูนย์บริการ 8.00–16.30 น.",
+   "entry": "คนไทย 40 บาท ต่างชาติ 200 หรือ 400 บาท (ข้อมูลไม่ตรงกัน) รถ 30 บาท",
+   "tip": "ภูลมโลเปิดปิดแยก เช็กประกาศก่อนไป",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/phu-hin-rong-kla-national-park/"
+    ],
+    [
+     "Thai National Parks",
+     "https://www.thainationalparks.com/phu-hin-rong-kla-national-park"
+    ],
+    [
+     "ผู้จัดการออนไลน์",
+     "https://mgronline.com/travel/detail/9690000057316"
+    ]
+   ]
+  },
+  "บึงสีไฟ": {
+   "closed": "เปิดทุกวัน",
+   "hours": "6.00–19.00 น.",
+   "entry": "ฟรี",
+   "tip": "สถานแสดงพันธุ์ปลาในบึงเปิดคนละเวลา บางเว็บบอกปิดวันจันทร์",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/bueng-si-fai/"
+    ],
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/27-Phichit/796-Bueng-Si-Fai.html"
+    ]
+   ]
+  },
+  "วัดท่าหลวง พิจิตร": {
+   "closed": "เปิดทุกวัน",
+   "hours": "9.00–16.00 น. (ช่วงที่ทุกเว็บตรงกัน บางเว็บบอกเปิด 5.30 หรือ 6.00 น. ปิดได้ถึง 20.30 น.)",
+   "entry": "ฟรี",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-tha-luang-phra-aram-luang/"
+    ],
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/t/27-พิจิตร/801-วัดท่าหลวง.html"
+    ]
+   ]
+  },
+  "ย่านเก่าวังกรด": {
+   "closed": "ร้านเปิดทุกวัน บางร้านปิดกลางสัปดาห์",
+   "hours": "ร้านราว 8.00–20.00 น. ถนนคนเดินเฉพาะเสาร์ 16.00–19.00 น.",
+   "entry": null,
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/yan-kao-wang-krot-market/"
+    ]
+   ]
+  },
+  "อุทยานเมืองเก่าพิจิตร": {
+   "closed": null,
+   "hours": null,
+   "entry": "ฟรี",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/the-old-city-park/"
+    ]
+   ]
+  },
+  "พาสาน": {
+   "closed": "เปิดทุกวัน",
+   "hours": "6.00–20.00 น. (บางเว็บบอก 8.00–17.00 น.)",
+   "entry": "ฟรี",
+   "tip": "บ่ายแดดแรง ไม่มีร่มเงา",
+   "sources": [
+    [
+     "Trip.com",
+     "https://th.trip.com/moments/detail/nakhon-sawan-1447171-122632092/"
+    ],
+    [
+     "Thailand Travel",
+     "https://www.thailandtravel.app/attraction/449"
+    ]
+   ]
+  },
+  "บึงบอระเพ็ด": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.00–16.00 น. (บางเว็บบอก 8.30–16.30 น.)",
+   "entry": "ฟรี ค่าเรือแยก",
+   "tip": "สถานแสดงพันธุ์สัตว์น้ำอาจยังปิดซ่อม โทรถามก่อน",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/bueng-boraphet/"
+    ],
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/23-Nakhon-Sawan/587-Bueng-Boraphet.html"
+    ]
+   ]
+  },
+  "วัดคีรีวงศ์": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.00–18.00 น.",
+   "entry": "ฟรี",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-khiriwong/"
+    ]
+   ]
+  },
+  "หอชมเมืองนครสวรรค์": {
+   "closed": "เปิดทุกวัน",
+   "hours": "จันทร์ถึงศุกร์ 10.00–16.30 น. เสาร์ อาทิตย์ และวันหยุด 10.00–18.00 น.",
+   "entry": "ผู้ใหญ่ 20 บาท เด็ก 10 บาท",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/nakhon-sawan-tower/"
+    ]
+   ]
+  },
+  "กว๊านพะเยา": {
+   "closed": "เปิดทุกวัน",
+   "hours": "ตลอดวัน",
+   "entry": null,
+   "sources": [
+    [
+     "TrueID Travel",
+     "https://travel.trueid.net/detail/X9zwqekRaBjZ"
+    ]
+   ]
+  },
+  "วัดศรีโคมคำ": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.00–18.00 น. (บางเว็บบอกเปิด 6.00 หรือ 7.00 น.)",
+   "entry": "ฟรี",
+   "tip": "หอวัฒนธรรมในวัดปิดวันจันทร์ คนไทย 20 บาท",
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/7-Phayao/583-Wat-Si-Khom-Kham.html"
+    ],
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-si-khom-kham-phrachao-ton-luang/"
+    ]
+   ]
+  },
+  "วัดติโลกอาราม": {
+   "closed": "เปิดทุกวัน",
+   "hours": "เรือออก 7.30–17.00 น.",
+   "entry": "วัดฟรี ค่าเรือไปกลับ 50 บาท",
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/7-Phayao/579-Wat-Tilok-Aram.html"
+    ]
+   ]
+  },
+  "วนอุทยานภูลังกา": {
+   "closed": null,
+   "hours": null,
+   "entry": null,
+   "tip": "ขึ้นยอดต้องเหมารถท้องถิ่น เว็บหนึ่งบอก 1,000 บาทต่อคัน นั่งได้ 10 คน ออกตี 5",
+   "sources": [
+    [
+     "TrueID Travel",
+     "https://travel.trueid.net/detail/KzlRgnj9lrRQ"
+    ]
+   ]
+  },
+  "วัดพระธาตุผาซ่อนแก้ว": {
+   "closed": "เปิดทุกวัน",
+   "hours": "6.00–18.00 น. (วันธรรมดาบางเว็บบอกเปิด 7.00 หรือ 8.00 น. ปิดได้ถึง 21.00 น.)",
+   "entry": "ฟรี",
+   "tip": "แต่งตัวสุภาพ",
+   "sources": [
+    [
+     "Wanderlog",
+     "https://wanderlog.com/place/details/296003/wat-phra-that-pha-sorn-kaew"
+    ]
+   ]
+  },
+  "ภูทับเบิก": {
+   "closed": "เปิดทุกวัน",
+   "hours": "ตลอดวัน (บางเว็บบอก 8.00–18.00 น.)",
+   "entry": "ฟรี",
+   "tip": "ทางชันและโค้งเยอะ",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/phu-tabberk/"
+    ],
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/26-Phetchabun/724-Phu-Thap-Boek.html"
+    ]
+   ]
+  },
+  "อุทยานประวัติศาสตร์ศรีเทพ": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.00–16.30 น. (บางเว็บบอกเปิด 8.30 น.)",
+   "entry": "คนไทย 20 บาท ต่างชาติ 100 บาท",
+   "tip": "อยู่ห่างตัวเมืองราว 130 กม. แวะตอนขาไปหรือขากลับจะคุ้มกว่า",
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/26-Phetchabun/1111-Si-Thep-Historical-Park.html"
+    ],
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/si-thep-historical-park/"
+    ]
+   ]
+  },
+  "ทุ่งแสลงหลวง หนองแม่นา": {
+   "closed": "ไม่พบประกาศปิดของหนองแม่นา ส่วนทุ่งโนนสนปิดเป็นช่วง",
+   "hours": "8.00–18.00 น.",
+   "entry": "คนไทย 40 บาท ต่างชาติ 200 บาท",
+   "tip": "โทรถามอุทยานก่อนไป",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/thung-salaeng-luang-national-park-nong-mae-na/"
+    ]
+   ]
+  },
+  "อุทยานประวัติศาสตร์กำแพงเพชร": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.30–16.30 น. (บางเว็บบอกถึง 18.00 น.)",
+   "entry": "คนไทย 20 หรือ 30 บาท ต่างชาติ 40 ถึง 300 บาท (ข้อมูลไม่ตรงกัน)",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/khamphaeng-phet-historical-park/"
+    ],
+    [
+     "Museum Thailand",
+     "https://www.museumthailand.com/en/museum/Kamphaeng-Phet-Historical-Park"
+    ]
+   ]
+  },
+  "น้ำตกคลองลาน": {
+   "closed": "เปิดทุกวัน",
+   "hours": "ราว 8.00–16.30 น.",
+   "entry": "คนไทย 40 บาท ต่างชาติ 200 บาท รถ 30 บาท",
+   "tip": "เคยปิดเพราะน้ำป่าช่วงปลาย ก.ย. ถึงต้น ต.ค. 2569 หน้าฝนโทรถามก่อน",
+   "sources": [
+    [
+     "ไทยรัฐ",
+     "https://www.thairath.co.th/lifestyle/travel/2938967"
+    ],
+    [
+     "Thai Road Trips",
+     "https://thairoadtrips.com/th/kamphaeng-phet/namtok-khlong-lan/"
+    ]
+   ]
+  },
+  "ช่องเย็น อุทยานแห่งชาติแม่วงก์": {
+   "closed": "ขึ้นได้เฉพาะศุกร์ เสาร์ อาทิตย์ ตั้งแต่ 30 ต.ค. 2569",
+   "closedDays": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "hours": null,
+   "entry": null,
+   "tip": "ถนนเคยดินสไลด์ต้นเดือน ต.ค. 2569 โทรถามอุทยานก่อนไป",
+   "sources": [
+    [
+     "กระปุก",
+     "https://travel.kapook.com/view/270028"
+    ],
+    [
+     "KPP News",
+     "https://kppnews.net/2026/10/09/163811"
+    ]
+   ]
+  },
+  "บ่อน้ำพุร้อนพระร่วง": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.30–16.30 น. (บางเว็บบอก 8.00–17.00 น.)",
+   "entry": "เข้าฟรี แช่น้ำ 30 ถึง 50 บาท",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/phra-ruang-hot-spring-bueng-sap/"
+    ],
+    [
+     "Traveldojo",
+     "https://www.traveldojo.com/old-world/22993"
+    ]
+   ]
+  },
+  "วัดท่าซุง": {
+   "closed": "เปิดทุกวัน",
+   "hours": "วิหารแก้ว 9.00–11.30 น. และ 14.00–16.00 น. ปิดพักกลางวัน",
+   "entry": "ฟรี",
+   "tip": "แต่งตัวสุภาพ อย่าไปช่วงเที่ยง",
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/36-Uthai-Thani/2264-Wat-Chantharam-(Wat-Tha-Sung).html"
+    ],
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/wat-chantaram/"
+    ]
+   ]
+  },
+  "ตรอกโรงยา": {
+   "closed": "ถนนคนเดินเปิดเฉพาะวันเสาร์",
+   "closedDays": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "hours": "16.00–21.00 น. (บางเว็บบอกเริ่ม 15.00 น.)",
+   "entry": null,
+   "sources": [
+    [
+     "ไทยโพสต์",
+     "https://www.thaipost.net/main/detail/16030"
+    ],
+    [
+     "ไทยรัฐ",
+     "https://www.thairath.co.th/lifestyle/food/2900726"
+    ]
+   ]
+  },
+  "หุบป่าตาด": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.30–16.00 น. (บางเว็บบอกถึง 16.30 น.)",
+   "entry": "คนไทย 20 บาท ต่างชาติ 200 บาท",
+   "tip": "ไม่มีรถสาธารณะ",
+   "sources": [
+    [
+     "The Nation",
+     "https://www.nationthailand.com/news/tourism/40047012"
+    ],
+    [
+     "Thailandee",
+     "https://www.thailandee.com/en/visit-thailand/hup-pa-tat-uthai-thani-609"
+    ]
+   ]
+  },
+  "เขาสะแกกรัง": {
+   "closed": "เปิดทุกวัน",
+   "hours": "ราว 6.00–18.00 น.",
+   "entry": "ฟรี",
+   "tip": "ขับรถขึ้นได้ ไม่ต้องเดินบันได",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/khao-sakaekrang/"
+    ],
+    [
+     "Thailandee",
+     "https://www.thailandee.com/en/visit-thailand/wat-sangkat-rattana-khiri-uthai-thani-612"
+    ]
+   ]
+  },
+  "ตรอกบ้านจีน": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.00–17.00 น.",
+   "entry": "ฟรี",
+   "tip": "ถ้าอยากเข้าพิพิธภัณฑ์ ติดต่อศูนย์ชุมชนก่อน",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/trok-ban-cheen/"
+    ],
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/14-Tak/2297-Trok-Ban-Chin.html"
+    ]
+   ]
+  },
+  "เขื่อนภูมิพล": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.00–17.00 น.",
+   "entry": "ฟรี ค่าเรือแยก",
+   "tip": "พิพิธภัณฑ์เขื่อนเปิดจันทร์ถึงศุกร์ 8.00–16.00 น.",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/bhumibol-dam-yanhi-dam/"
+    ],
+    [
+     "Museum Thailand",
+     "https://www.museumthailand.com/en/museum/Bhumibol-Dam-Museum"
+    ]
+   ]
+  },
+  "อุทยานแห่งชาติตากสินมหาราช": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.30–16.30 น. (บางเว็บบอก 6.00–18.00 น.)",
+   "entry": "คนไทย 40 บาท ต่างชาติ 200 บาท รถ 30 บาท",
+   "tip": "เว็บหนึ่งบอกจำกัด 400 คนต่อวัน จองผ่าน QueQ",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/king-taksin-the-great-national-park/"
+    ],
+    [
+     "Love Thailand",
+     "https://lovethailand.org/travel/en/14-Tak/2327-Taksin-Maharat-National-Park.html"
+    ]
+   ]
+  },
+  "สะพานสมโภชกรุงรัตนโกสินทร์ 200 ปี": {
+   "closed": "เปิดทุกวัน",
+   "hours": "ตลอด 24 ชั่วโมง",
+   "entry": null,
+   "sources": [
+    [
+     "Love Thailand",
+     "https://www.lovethailand.org/travel/en/14-Tak/310-Sompot-Bridge-Rattanakosin-200-years.html"
+    ]
+   ]
+  },
+  "ปางอุ๋ง": {
+   "closed": "เปิดทุกวัน",
+   "hours": "6.00–20.00 น.",
+   "entry": "คนไทย 20 บาท ต่างชาติ 100 บาท (บางเว็บบอกฟรี)",
+   "tip": "แพไม้ไผ่ราว 150 บาทต่อ 30 นาที นั่งได้ 2 คน",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/pang-tong-royal-development-project-2-or-pang-ung/"
+    ]
+   ]
+  },
+  "บ้านรักไทย": {
+   "closed": "เปิดทุกวัน",
+   "hours": "ราว 6.20–20.00 น.",
+   "entry": "ฟรี",
+   "tip": "อยู่ใกล้ชายแดน ค่าเรือ 350 บาทต่อลำตามรีวิวหนึ่ง",
+   "sources": [
+    [
+     "Wanderlog",
+     "https://wanderlog.com/place/details/582689/ban-rak-thai"
+    ]
+   ]
+  },
+  "วัดพระธาตุดอยกองมู": {
+   "closed": "เปิดทุกวัน",
+   "hours": "5.00–21.00 น.",
+   "entry": "ฟรี",
+   "sources": [
+    [
+     "Visit Thailand Today",
+     "https://www.visitthailandtoday.com/temples-culture/pai/wat-phra-that-doi-kong-mu"
+    ],
+    [
+     "Renown Travel",
+     "https://www.renown-travel.com/temples/wat-phra-that-doi-kong-mu.html"
+    ]
+   ]
+  },
+  "ถ้ำน้ำลอด": {
+   "closed": "เปิดทุกวัน",
+   "hours": "8.00–17.30 น. (บางเว็บบอก 9.00–18.00 น.)",
+   "entry": "ไกด์ราว 150 บาท แพราว 400 บาทต่อ 3 คน เว็บหนึ่งบอกมีค่าเข้าเขตฯ 200 บาท",
+   "tip": "ต้องมีไกด์",
+   "sources": [
+    [
+     "Thai Holiday Guide",
+     "https://www.thaiholidayguide.com/attraction/tham-lod-cave/"
+    ],
+    [
+     "The Backpacking Family",
+     "https://thebackpackingfamily.com/how-to-get-to-the-tham-lod-cave-pai/"
+    ]
+   ]
   }
  }
 }

@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import FACTS from '../src/data/facts.json';
 import SAMPLE from '../src/data/destinations.json';
 import DEST from '../src/data/index.js';
+import { candidates } from '../src/lib/offer.js';
 import { dayPlan, isClosed, makePlan } from '../src/lib/plan.js';
 
 const Q = { origin: 'กรุงเทพฯ', startDate: '2027-02-12', endDate: '2027-02-16', people: 2, roomType: 'ห้องปกติ', budget: 30000, scope: 'any', transport: 'any', styles: [], city: '', exclude: '' };
@@ -52,4 +53,42 @@ test('จังหวัดไทยทุกแห่งมีข้อมู�
   expect(['2027-09-30', '2027-10-01', '2027-12-15', '2027-12-16'].map(s => on(s, 'น้ำตกกรุงชิง'))).toEqual([false, true, true, false]);
   expect(on('2027-02-15', 'พิพิธภัณฑ์ไดโนเสาร์ภูเวียง')).toBe(true); // จันทร์
   expect(on('2027-02-15', 'วัดร่องขุ่น')).toBe(false); // ของเดิมสมมติว่าปิดวันจันทร์
+});
+
+test('ที่ที่มีประกาศเตือนไม่ขึ้นตอนสุ่ม แต่มีลิงก์ที่มาและยังอยู่ในรายชื่อ', () => {
+  const warned = DEST.filter(d => d.caution);
+  expect(warned.map(d => d.name)).toEqual(['ตาก', 'แม่ฮ่องสอน']);
+  for (const d of warned) for (const [, url] of d.caution.sources) expect(url).toMatch(/^https:\/\//);
+  const names = candidates(DEST, { ...Q, scope: 'th', area: 'ภาคเหนือ' }).map(x => x.dest.name);
+  expect(names).toContain('พะเยา');
+  for (const d of warned) expect(names).not.toContain(d.name);
+});
+
+test('ที่เปิดเฉพาะบางวันลงแผนเฉพาะวันเปิด', () => {
+  // 2027-02-12 เป็นวันศุกร์
+  expect([0, 1, 2, 3].map(d => on('2027-02-12', 'ช่องเย็น อุทยานแห่งชาติแม่วงก์', d))).toEqual([false, false, false, true]);
+  expect([0, 1, 2].map(d => on('2027-02-12', 'ตรอกโรงยา', d))).toEqual([true, false, true]);
+});
+
+test('ค่าใช้จ่ายจังหวัดไทยทุกแห่งมีที่มาและตรงกับตัวเลขในคำอธิบาย', () => {
+  const th = DEST.filter(d => d.scope === 'th');
+  expect(th).toHaveLength(33);
+  for (const d of th) {
+    expect(d.costNote, d.name).toContain(`ใช้ ${d.cost.room.toLocaleString('en-US')} บาทต่อคืน`);
+    expect(d.costNote, d.name).toContain('34 บาทต่อดอลลาร์');
+    expect(d.costNote, d.name).toContain(`ใช้วันละ ${d.cost.foodPerDay.toLocaleString('en-US')} บาท`);
+    expect(d.cost.local, d.name).toBe(Math.round((1030 * 1.5 + 350) / 50) * 50);
+    expect(d.costNote, d.name).toContain(`ค่าเข้ารวม ${d.cost.entry.toLocaleString('en-US')} บาท`);
+    for (const [, url] of d.costSources) expect(url).toMatch(/^https:\/\//);
+  }
+});
+
+test('รถทัวร์กับรถตู้ในไทยทุกแห่งมีที่มา และค่าตั๋วไปกลับตรงกับช่วงราคา', () => {
+  const list = SAMPLE.filter(d => d.scope === 'th' && ['bus', 'van'].includes(d.legs[0].mode));
+  expect(list).toHaveLength(19);
+  for (const d of list) {
+    expect(d.routeSource?.url, d.name).toMatch(/^https:/);
+    expect(d.routeSource.checkedAt, d.name).toMatch(/^\d{4}-\d\d-\d\d$/);
+    expect(d.cost.ticket, d.name).toBe(d.routeSource.fare[0] + d.routeSource.fare[1]);
+  }
 });

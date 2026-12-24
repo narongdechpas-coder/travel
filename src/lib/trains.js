@@ -1,5 +1,5 @@
 // รอบรถไฟไทยจาก 12Go: อ่านคำตอบ ค้น และจับคู่ขาไปกับขากลับ
-import { FLIGHT_WINDOW, STATIONS } from '../config.js';
+import { FLIGHT_WINDOW, STATION_NAMES, STATIONS } from '../config.js';
 import { addDays, parseClock } from './time.js';
 import { callTool, linkTo, newDeadline } from './searchApi.js';
 
@@ -25,7 +25,7 @@ export function sortTrains(list, slot, key) {
 
 const slug = s => s.toLowerCase().replaceAll(' ', '-');
 export async function searchTrains({ to, start, end, dep, ret }, doFetch = fetch) {
-  const deadline = newDeadline(), town = Object.keys(STATIONS).find(k => STATIONS[k] === to);
+  const deadline = newDeadline(), city = Object.keys(STATIONS).find(k => STATIONS[k] === to), town = STATION_NAMES[city] ?? city;
   const ask = async (from, dest, date, more) => {
     const r = await callTool(URL_12GO, 'search_trips', { from, to: dest, date, vehicle: 'train', single_mode_only: true, currency: 'THB', lang: 'th', limit: 100, ...more }, { deadline, timeout: 7000, doFetch });
     // ชื่อเมืองกำกวมหรือได้คนละเมือง ห้ามเดา

@@ -84,9 +84,10 @@ function Detail({ x, q, onPlan, hasPlan, onMode, onPick, onRetry }) {
   const d = x.dest, modes = modesOf(d), src = d.routeSource, noTimes = x.found && !x.flight;
   return (
     <>
-      <p className="note">เที่ยวบินมาจาก Kiwi.com รอบรถไฟไทยมาจาก 12Go ราคาและเวลาอื่นเป็นประมาณการจาก{DATA_SOURCE} ยกเว้นที่มีลิงก์ที่มา เวลาเป็นเวลาท้องถิ่น รูปจาก Wikimedia Commons ที่ไหนไม่มีรูปใช้ภาพวาด</p>
+      <p className="note">เที่ยวบินมาจาก Kiwi.com รอบรถไฟไทยมาจาก 12Go ราคาและเวลาอื่นเป็นประมาณการ{d.costNote ? ' วิธีคิดอยู่ในช่องงบ' : `จาก${DATA_SOURCE}`} ยกเว้นที่มีลิงก์ที่มา เวลาเป็นเวลาท้องถิ่น รูปจาก Wikimedia Commons ที่ไหนไม่มีรูปใช้ภาพวาด</p>
       <h2>{d.name}</h2>
       <p>{d.why}</p>
+      {d.caution && <div className="box" role="note"><b>ควรระวัง</b><p>{d.caution.text}</p><p className="note">ที่มา {d.caution.sources.map((s, i) => <span key={s[1]}>{i > 0 && ', '}<a href={s[1]} target="_blank" rel="noopener">{s[0]}</a></span>)} จังหวัดนี้จึงไม่อยู่ในการสุ่ม</p></div>}
       {q.mode && !modes.includes(q.mode) && <p className="hot">ยังไม่มีข้อมูล{MODES[q.mode]}ไป{d.name} จึงแสดง{MODES[d.mode]}แทน</p>}
       <fieldset className="modes"><legend>เลือกวิธีไป</legend><div className="row">
         {modes.map(m => <button key={m} aria-pressed={m === d.mode} onClick={() => onMode(m)}>{MODES[m]}</button>)}</div>
@@ -95,7 +96,7 @@ function Detail({ x, q, onPlan, hasPlan, onMode, onPick, onRetry }) {
         : x.pair ? <TrainPicker pair={x.pair} onPick={onPick} /> : <FlightPicker found={x.found} flight={x.flight} index={x.index} onPick={onPick} />)}
       {src && <p className="note">{MODES[d.mode]}ขาละ {src.fare[0] === src.fare[1] ? money(src.fare[0]) : `${money(src.fare[0])} ถึง ${money(src.fare[1])}`} บาท ใช้ค่ากลางคิดงบ เวลาเป็นประมาณการ ไม่ใช่รอบรถจริง
         ที่มา: <a href={src.url} target="_blank" rel="noopener">{src.name}</a> ค้นเมื่อ {fullDate(src.checkedAt)}{src.note && ` ${src.note}`}</p>}
-      {x.flight && d.legs.length > 1 && <p className="hot">งบนี้ยังไม่รวมค่า{d.legs.slice(1).map(l => l.label).join(' และ')}จากสนามบิน</p>}
+      {x.flight && d.legs.length > 1 && <p className="hot">งบนี้ยังไม่รวมค่า{d.legs.slice(1).map(l => l.label).join(' และ')}จาก{d.legs[0].to}</p>}
       {!noTimes && x.left < 1 && <p className="err">ทริปนี้สั้นไป เหลือเวลาเที่ยว {x.left} วัน ลองเพิ่มวัน</p>}
       <dl>
         <dt>ไปยังไง</dt><dd>{d.legs.map(l => l.label).join(' แล้วต่อ ')}</dd>
@@ -107,6 +108,7 @@ function Detail({ x, q, onPlan, hasPlan, onMode, onPick, onRetry }) {
       <details className="box">
         <summary>{x.total === null ? `งบยังไม่ครบ ขาด${x.cost.missing.join(' ')}` : `งบ ${money(x.total)} มาจากไหน`}</summary>
         <dl>{x.cost.parts.map(p => [<dt key={p.name}>{p.name}</dt>, <dd key={p.name + 'v'}>{p.amount === null ? 'ไม่พบข้อมูล' : money(p.amount)}</dd>])}</dl>
+        {d.costNote && <p className="note">ประมาณการ: {d.costNote} ที่มา {d.costSources.map((s, i) => <span key={s[1]}>{i > 0 && ', '}<a href={s[1]} target="_blank" rel="noopener">{s[0]}</a></span>)}</p>}
       </details>
       <h2>สถานที่แนะนำ</h2>
       {d.places.map(p => <article className="place" key={p.name}><Pic kind={p.pic} place={p.name} /><PlaceInfo place={p} /></article>)}

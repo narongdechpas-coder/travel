@@ -21,7 +21,8 @@ export function evaluate(dest, q) {
   };
 }
 
-const inScope = (d, q) => (!q.scope || d.scope === q.scope) && (!q.area || d.area === q.area);
+// ที่ที่มีประกาศเตือน (caution) ไม่สุ่มให้ ค้นชื่อเองยังเจอ
+const inScope = (d, q) => !d.caution && (!q.scope || d.scope === q.scope) && (!q.area || d.area === q.area);
 // 0 = พอดีงบ, 1 = เกินไม่เกิน 120%, 2 = เกินกว่านั้น, 3 = งบยังไม่ครบ
 const tier = (x, q) => (x.total === null ? 3 : x.total <= q.budget ? 0 : withinLimit(x.total, q.budget) ? 1 : 2);
 
