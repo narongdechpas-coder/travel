@@ -2,8 +2,10 @@ import { expect, test } from 'vitest';
 import DEST from '../src/data/index.js';
 import { openHours } from '../src/lib/hours.js';
 import { dayPlan, isClosed, makePlan, moveItem, skipItem, spareDays } from '../src/lib/plan.js';
-import { arrangeDay, buildDay, freeSlots } from '../src/lib/route.js';
-import { addDays, tripDays } from '../src/lib/time.js';
+import { arrangeDay, buildDay, driveBetween, freeSlots } from '../src/lib/route.js';
+import { addDays, tripDays, weekday } from '../src/lib/time.js';
+import { pickEats } from '../src/lib/eats.js';
+import { loadPlan } from '../src/lib/storage.js';
 
 const by = n => DEST.find(d => d.name === n);
 const Q = (startDate, n, over) => ({ startDate, endDate: addDays(startDate, n - 1), departSlot: 'เช้า', returnSlot: 'ค่ำ', people: 2, ...over });
@@ -20,10 +22,11 @@ test('อ่านเวลาเปิดจากข้อความ', () =>
 
 test('แจ็คทัก: อุทัยธานี 5 วัน ต้องไม่กระจายวันละแห่ง', () => {
   const d = by('อุทัยธานี'), p = makePlan(d, Q('2026-12-24', 5));
-  expect(counts(p, d).filter(Boolean)).toEqual([2, 2]);
-  const s = spareDays(p, d);
-  expect(s.free).toHaveLength(3);
-  expect(s.enough).toBeLessThan(5);
+  expect(Math.max(...counts(p, d))).toBeLessThanOrEqual(4);
+  expect(counts(p, d).filter(c => c === 1).length).toBeLessThanOrEqual(1);
+  expect(p.items.every(t => t.status === 'in')).toBe(true);
+  // แถวบ้านไร่ไกล 90 นาที ไปรวดเดียว
+  expect(new Set(p.items.filter(t => d.places[t.place].zone === 'บ้านไร่').map(t => t.day)).size).toBe(1);
 });
 
 test('ทุกที่: อยู่ในเวลาเปิด ช่วงพักไม่ทับกัน และในไทยมีวันแห่งเดียวน้อยกว่าแบบเดิมเกือบครึ่ง', () => {
@@ -68,4 +71,59 @@ test('จัดวันใหม่: ที่ข้ามไว้ยังข
   expect(r.items[3].status).toBe('skip');
   expect(r).toMatchObject({ tickets: { g0: 600 }, hotel: { id: 'h' }, packed: ['x'], mode: 'bus' });
   expect(r.items.some(t => t.status === 'in' && isClosed(r, d.places[t.place], t.day))).toBe(false);
+});
+
+test('อุดรธานี: ทะเลบัวแดงออกเช้ามืด พืชสวนโลกหมดงานแล้วไม่ลงแผน และวันแรกที่ถึงสายไม่จัดบัวแดง', () => {
+  const d = by('อุดรธานี'), at = (p, n) => p.items.find(t => d.places[t.place].name.startsWith(n));
+  const p = makePlan(d, Q('2027-02-12', 5)), lotus = at(p, 'ทะเลบัวแดง'), { day } = dayPlan(p, d, lotus.day);
+  expect(lotus.status).toBe('in');
+  expect(lotus.day).toBeGreaterThan(0);
+  expect(day.stops[1]).toMatchObject({ arrive: 420, end: 540 });
+  expect(at(makePlan(d, Q('2027-03-10', 5)), 'มหกรรม').status).toBe('in');
+  expect(at(makePlan(d, Q('2027-03-15', 5)), 'มหกรรม')).toMatchObject({ status: 'reserve', reason: 'closed' });
+});
+
+test('เวลาขับข้ามทิศ: คนละทิศไกลกว่าทิศเดียวกัน', () => {
+  const a = { driveMin: 50, dir: 130 }, b = { driveMin: 120, dir: 308 };
+  expect(driveBetween(a, b)).toBeGreaterThan(180);
+  expect(driveBetween({ driveMin: 75, dir: 308 }, b)).toBeLessThan(80);
+  expect(driveBetween({ driveMin: 10 }, b)).toBe(120);
+});
+
+test('ร้านที่แนะนำ: มีลิงก์ที่มา เปิดอยู่ในช่วงนั้น ไม่ใช่วันปิด ไม่ซ้ำในวัน และไม่แนะนำตอนอยู่นอกเมือง', () => {
+  for (const e of DEST.flatMap(d => d.eats)) { expect(e.source[1]).toMatch(/^https:/); expect(e.open, e.name).toBeTruthy(); }
+  let count = 0;
+  for (const name of ['อุทัยธานี', 'อุดรธานี']) for (let s = 12; s < 19; s++) {
+    const d = by(name), p = makePlan(d, Q(`2027-02-${s}`, 5));
+    for (let i = 0; i < 5; i++) {
+      const date = addDays(p.query.startDate, i), v = dayPlan(p, d, i), eats = pickEats(d.eats, v, date, i), all = Object.entries(eats);
+      expect(new Set(all.map(([, e]) => e)).size).toBe(all.length);
+      for (const [kind, e] of all) {
+        count++;
+        const stop = v.day?.stops.find(x => x[kind]), slot = stop?.[kind] ?? [...v.free.before.slots, ...v.free.after.slots].find(x => x.kind === kind);
+        if (stop?.place) expect(stop.place.driveMin).toBeLessThanOrEqual(15);
+        expect(e.closedDays ?? []).not.toContain(weekday(date));
+        expect(e.open.some(([a, b]) => slot.from >= a && slot.to <= b)).toBe(true);
+      }
+    }
+  }
+  expect(count).toBeGreaterThan(20);
+});
+
+test('แผนที่บันทึกไว้ก่อนเพิ่มที่เที่ยว: ที่ใหม่เข้ามาเป็นที่สำรอง ของเดิมไม่ขยับ', () => {
+  const d = by('อุทัยธานี'), old = makePlan(d, Q('2026-12-24', 5));
+  old.items = old.items.slice(0, 4);
+  globalThis.localStorage = { getItem: () => JSON.stringify(old) };
+  const p = loadPlan(DEST);
+  delete globalThis.localStorage;
+  expect(p.items.slice(0, 4)).toEqual(old.items);
+  expect(p.items.slice(4).map(t => [t.place, t.status, t.reason])).toEqual([4, 5, 6, 7].map(i => [i, 'reserve', 'new']));
+});
+
+test('พิพิธภัณฑ์เมืองอุดรธานีไม่ลงวันปีใหม่', () => {
+  const d = by('อุดรธานี'), i = d.places.findIndex(p => p.name === 'พิพิธภัณฑ์เมืองอุดรธานี'), p = makePlan(d, Q('2026-12-29', 5));
+  expect([0, 1, 2, 3, 4].map(k => isClosed(p, d.places[i], k))).toEqual([false, false, true, true, false]);
+  const forced = { ...p, items: [{ place: i, day: 3, status: 'in' }] };
+  expect(dayPlan(forced, d, 3).problems[0]).toMatch('ปิดวันหยุดราชการ');
+  expect(p.items[i].status !== 'in' || p.items[i].day < 2 || p.items[i].day === 4).toBe(true);
 });

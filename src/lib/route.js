@@ -1,19 +1,28 @@
 // L6 ตารางของวัน, L7 มื้อเที่ยง, L8 เวลาขับรถ และช่วงคาเฟ่กับมื้อเย็น
-import { DAY_START, DAY_END, DAY_END_NIGHT_MARKET, READY_AFTER_ARRIVE, BACK_BEFORE_RETURN, PLACES_PER_DAY, LUNCH, CAFE, DINNER, EVENING_FROM } from '../config.js';
+import { DAY_START, DAY_END, DAY_END_NIGHT_MARKET, READY_AFTER_ARRIVE, BACK_BEFORE_RETURN, PLACES_PER_DAY, LUNCH, CAFE, DINNER, EVENING_FROM, ROAD_FACTOR, ZONE_DRIVE } from '../config.js';
 import { clock } from './time.js';
 
 // เวลาขับรถระหว่างสถานที่ ประมาณจากระยะห่างที่พัก (ข้อมูลสมมติ)
-export const driveBetween = (a, b) => Math.max(10, Math.round(((a.driveMin + b.driveMin) * 0.6) / 5) * 5);
+// dir = ทิศจากตัวเมืองเป็นองศา (เหนือ 0 ตะวันออก 90) เมืองที่มี dir คิดตามทิศ ไม่ใช่เอาระยะมาเฉลี่ย
+export function driveBetween(a, b) {
+  const round = m => Math.max(10, Math.round(m / 5) * 5);
+  if (a.zone && a.zone === b.zone) return ZONE_DRIVE;
+  if (a.dir === undefined && b.dir === undefined) return round((a.driveMin + b.driveMin) * 0.6);
+  if (a.dir === undefined || b.dir === undefined) return round(Math.max(a.driveMin, b.driveMin));
+  const angle = ((a.dir - b.dir) * Math.PI) / 180;
+  return round(ROAD_FACTOR * Math.sqrt(a.driveMin ** 2 + b.driveMin ** 2 - 2 * a.driveMin * b.driveMin * Math.cos(angle)));
+}
 
 const inEvening = p => /^เย็น/.test(p.best ?? '');
 const inMorning = p => /^(เช้า(?!หรือ)|สาย|ก่อนเที่ยง)/.test(p.best ?? '');
 
 // places เรียงตามลำดับที่จะไป คืนรายการจุดแวะ จุดแรกและจุดสุดท้ายคือที่พัก
+// early = ออกได้เร็วสุดกี่โมง ใช้เมื่อที่แรกมี arriveBy (ต้องไปถึงแต่เช้า)
 // cafe, dinner = แทรกช่วงพัก, evening = รอไปที่ที่ควรไปตอนเย็นให้ถึงราว 16:00
-export function buildDay(places, { start = DAY_START, between = driveBetween, cafe = false, dinner = false, evening = false } = {}) {
+export function buildDay(places, { start = DAY_START, early = start, between = driveBetween, cafe = false, dinner = false, evening = false } = {}) {
   if (!places.length) return null;
   const stops = [{ home: true }];
-  let t = start, ate = false, lunchEnd = -Infinity, rested = !cafe, at = null;
+  let t = places[0].arriveBy ? Math.max(early, Math.min(start, places[0].arriveBy - places[0].driveMin)) : start, ate = false, lunchEnd = -Infinity, rested = !cafe, at = null;
   const rest = (kind, from, min) => { stops.at(-1)[kind] = { from, to: from + min }; t = from + min; };
   // ออกจากสถานที่ช่วงมื้อเที่ยงให้พักก่อน ถ้าต้องรอที่ถัดไปเปิดก็พักระหว่างรอ คาเฟ่ช่วงบ่ายก็เช่นกัน
   const leave = earliest => {
@@ -53,8 +62,9 @@ export function buildDay(places, { start = DAY_START, between = driveBetween, ca
 
 // เวลาที่ใช้ได้ของวันที่ d: arriveAt นับจากเที่ยงคืนวันแรก leaveAt นับจากเที่ยงคืนวันแรกเช่นกัน
 export function dayWindow(d, arriveAt, leaveAt, hasNightMarket = false) {
+  const ready = arriveAt + READY_AFTER_ARRIVE - d * 1440;
   return {
-    start: Math.max(DAY_START, arriveAt + READY_AFTER_ARRIVE - d * 1440),
+    start: Math.max(DAY_START, ready), early: Math.max(0, ready),
     end: hasNightMarket ? DAY_END_NIGHT_MARKET : DAY_END,
     returnAt: leaveAt - d * 1440,
   };
@@ -65,7 +75,7 @@ const hoursText = open => open.map(([a, b]) => `${clock(a)} ถึง ${b === 14
 // ปัญหาของวันนั้น ว่าง = ใช้ได้ตาม L6
 export function dayProblems(day, count, w) {
   if (!day) return [];
-  const out = day.stops.filter(s => s.shut).map(s => `${s.place.name} เปิด ${hoursText(s.place.open)} เวลาไม่ลงตัว ย้ายหรือข้าม`);
+  const out = day.stops.filter(s => s.shut).map(s => s.place.arriveBy ? `${s.place.name} ต้องไปถึงไม่เกิน ${clock(s.place.open.at(-1)[1] - s.place.stayMin)} ย้ายหรือข้าม` : `${s.place.name} เปิด ${hoursText(s.place.open)} เวลาไม่ลงตัว ย้ายหรือข้าม`);
   if (day.back > w.returnAt - BACK_BEFORE_RETURN)
     out.push(`กลับถึงที่พัก ${clock(day.back)} แต่ขากลับออก ${clock(w.returnAt)} ย้ายหรือข้ามบางที่`);
   if (day.back > w.end) out.push(`กลับถึงที่พัก ${clock(day.back)} เกิน ${clock(w.end)} ย้ายหรือข้ามบางที่`);
@@ -86,9 +96,9 @@ export function arrangeDay(places, w) {
   let best = null;
   // ลองแบบมีช่วงพักครบก่อน ช่วงไหนไม่ได้ใช้ก็ไม่ต้องลองแบบไม่มี
   const attempt = (order, use) => {
-    const day = buildDay(order.map(i => places[i]), { start: w.start, ...use }), timing = dayProblems(day, all.length, w);
+    const day = buildDay(order.map(i => places[i]), { start: w.start, early: w.early, ...use }), timing = dayProblems(day, all.length, w);
     const has = k => (day.stops.some(s => s[k]) ? 1 : 0);
-    const idle = waiting(day) + (all.length > 1 ? day.stops[0].depart - w.start : 0);
+    const idle = waiting(day) + (all.length > 1 ? Math.max(0, day.stops[0].depart - w.start) : 0);
     const score = timing.length * 1000 + misfits(day) * 60 + idle * 0.5 + day.back * 0.01 - has('cafe') * 30 - has('dinner') * 20;
     if (!best || score < best.score) best = { order, day, timing, score };
     return has;

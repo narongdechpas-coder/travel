@@ -5,6 +5,7 @@ import { destinationCost } from '../lib/cost.js';
 import { calcLegs, returnDay } from '../lib/legs.js';
 import { pickHotels, sampleHotels } from '../lib/hotels.js';
 import { dayPlan, isClosed, makePlan, moveItem, restoreItem, sameDays, setTicket, skipItem, spareDays } from '../lib/plan.js';
+import { pickEats } from '../lib/eats.js';
 import { idleAt } from '../lib/route.js';
 import { BUS_URL, cafeNearUrl, dayRouteUrl, eatInUrl, eatNearUrl, navigateUrl, transitUrl } from '../lib/maps.js';
 import { FlightPrice } from './Flight.jsx';
@@ -12,7 +13,7 @@ import Adjust from './Adjust.jsx';
 import Pic from './Pic.jsx';
 import { PlaceInfo } from './PlaceInfo.jsx';
 
-const reserveText = t => (t.reason === 'closed' ? 'ตรงวันปิด' : 'เวลาไม่พอ');
+const reserveText = t => (t.reason === 'new' ? 'เพิ่งเพิ่มในแอป' : t.reason === 'closed' ? 'ตรงวันปิด' : 'เวลาไม่พอ');
 const Out = ({ href, className = '', children }) => <a className={`btn ${className}`} href={href} target="_blank" rel="noopener">{children}</a>;
 
 export default function PlanPage({ plan, setPlan, dest, tab, setTab, today }) {
@@ -123,6 +124,7 @@ function Hotels({ plan, dest, change, nights, today }) {
 
 function Day({ plan, dest, d, n, change, editing, setEditing, isToday }) {
   const { items, places, day, free, problems } = dayPlan(plan, dest, d);
+  const eats = pickEats(dest.eats, { day, free }, addDays(plan.query.startDate, d), d);
   const backDay = returnDay(dest, plan.query, plan.tickets), shift = (n - 1 - backDay) * 1440;
   // ขากลับแสดงในวันที่รถออก เวลาจึงนับจากวันนั้น
   const legs = r => calcLegs(dest, plan.query, r, plan.tickets).map(l => (r ? { ...l, depart: l.depart + shift, arrive: l.arrive + shift } : l));
@@ -136,10 +138,10 @@ function Day({ plan, dest, d, n, change, editing, setEditing, isToday }) {
       <div className="dayhead"><h2>วันที่ {d + 1} {longDate(addDays(plan.query.startDate, d))}</h2>
         <button aria-pressed={editing} onClick={() => setEditing(!editing)}>{editing ? 'เสร็จแล้ว' : 'แก้แผน'}</button></div>
       {d === 0 && legList(false)}
-      {day && <Timeline {...{ day, home, problems, free }} city={dest.name} href={dayRouteUrl(places.map(p => p.name), isToday)} />}
+      {day && <Timeline {...{ day, home, problems, free, eats }} city={dest.name} href={dayRouteUrl(places.map(p => p.name), isToday)} />}
       {!items.length && free.after.to - free.after.from >= FREE_DAY && <div className="route"><h3>ยังไม่มีที่เที่ยว</h3>
         <p>ว่าง {clock(free.after.from)} ถึง {clock(free.after.to)} ย้ายที่เที่ยวจากวันอื่นมาใส่ได้ที่ปุ่ม "แก้แผน" ของวันนั้น</p>
-        <Slots slots={free.after.slots} city={dest.name} /></div>}
+        <Slots slots={free.after.slots} city={dest.name} eats={eats} /></div>}
       {shown.map(t => {
         const p = dest.places[t.place], on = t.status === 'in';
         return (
@@ -164,14 +166,19 @@ function Day({ plan, dest, d, n, change, editing, setEditing, isToday }) {
 
 const MEAL = { lunch: 'มื้อเที่ยง', cafe: 'พักคาเฟ่', dinner: 'มื้อเย็น' };
 // ช่วงกินและพัก ให้หาร้านเองใน Google Maps near = ชื่อสถานที่ ไม่มี = หาในเมือง
-function Slots({ slots, near, city }) {
+function Slots({ slots, near, city, eats }) {
   const link = k => (near ? (k === 'cafe' ? cafeNearUrl : eatNearUrl)(near) : eatInUrl(k === 'cafe' ? 'คาเฟ่' : 'ร้านอาหาร', city));
-  return slots.map(s => <p className="meal" key={s.kind}><span><b>{clock(s.from)} &gt; {clock(s.to)}</b> {MEAL[s.kind]}</span>
-    <a href={link(s.kind)} target="_blank" rel="noopener">{s.kind === 'cafe' ? 'หาคาเฟ่' : 'หาร้าน'}</a></p>);
+  return slots.map(s => {
+    const e = eats[s.kind];
+    return (
+      <div className="meal" key={s.kind}><span><b>{clock(s.from)} &gt; {clock(s.to)}</b> {MEAL[s.kind]}
+        {e && <small><a href={navigateUrl(e.name)} target="_blank" rel="noopener">{e.name}</a> เปิด {e.hours}{e.note && ` ${e.note}`} ที่มา <a href={e.source[1]} target="_blank" rel="noopener">{e.source[0]}</a></small>}</span>
+        <a href={link(s.kind)} target="_blank" rel="noopener">{e ? 'หาร้านอื่น' : s.kind === 'cafe' ? 'หาคาเฟ่' : 'หาร้าน'}</a></div>);
+  });
 }
 const breaksOf = s => ['lunch', 'cafe', 'dinner'].filter(k => s[k]).map(kind => ({ kind, ...s[kind] }));
 
-function Timeline({ day, home, problems, href, free, city }) {
+function Timeline({ day, home, problems, href, free, city, eats }) {
   return (
     <div className="route">
       <h3>เส้นทางวันนี้</h3>
@@ -182,8 +189,8 @@ function Timeline({ day, home, problems, href, free, city }) {
             <li key={i} className={s.home ? 'home' : ''}>
               <b>{s.home ? home : s.place.name}</b>
               {s.place && <small>อยู่ {clock(s.arrive)} ถึง {clock(s.end)}{s.eatHere && ' กินมื้อเที่ยงที่นี่'}{s.dinnerHere && ' กินมื้อเย็นที่นี่'}</small>}
-              {s.home && <Slots slots={(i ? free.after : free.before).slots} city={city} />}
-              {s.place && <Slots slots={breaks} near={s.place.name} />}
+              {s.home && <Slots slots={(i ? free.after : free.before).slots} city={city} eats={eats} />}
+              {s.place && <Slots slots={breaks} near={s.place.name} eats={eats} />}
               {idle >= 30 && <small>เวลาว่างรวม {duration(idle)} ก่อนไปที่ถัดไป</small>}
               {next && <p><b>{clock(s.depart)} &gt; {clock(next.arrive)}</b> เดินทาง {duration(s.drive)}</p>}
             </li>);

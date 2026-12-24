@@ -25,6 +25,9 @@ export const LUNCH = { from: 690, to: 870, min: 60, eatHereBefore: 810 }; // A7 
 export const CAFE = { from: 870, to: 990, min: 45, afterLunch: 60 }; // พักคาเฟ่ เริ่มได้ 14:30-16:30
 export const DINNER = { from: 1080, last: 1050, min: 60 }; // มื้อเย็น 18:00 ถ้าออกจากที่สุดท้ายหลัง 17:30 กินแถวนั้นเลย
 export const EVENING_FROM = 960; // ที่ที่ควรไปตอนเย็น ไปถึงราว 16:00
+export const ZONE_DRIVE = 20; // ที่เที่ยวในย่านเดียวกัน (zone) ขับถึงกัน ประมาณการ
+export const ROAD_FACTOR = 1.2; // ถนนอ้อมกว่าเส้นตรง ประมาณการ
+export const EAT_NEAR = 15; // แนะนำร้านในเมืองเมื่ออยู่ห่างที่พักไม่เกินกี่นาที
 export const FREE_DAY = 180; // เหลือเวลาตั้งแต่ 3 ชม. แต่ไม่มีที่เที่ยว = วันว่าง
 
 export const STYLES = ['คาเฟ่', 'เมืองเก่า', 'ตลาดนัด', 'ธรรมชาติ', 'ทะเล', 'ศิลปะ'];

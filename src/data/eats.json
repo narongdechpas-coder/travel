@@ -1,0 +1,14 @@
+{
+  "อุทัยธานี": [
+    {"name": "มุมสะแก อุทัยธานี", "kinds": ["cafe"], "hours": "7.00–17.00 น.", "note": "บล็อกหนึ่งบอกปิดวันจันทร์", "source": ["สายเที่ยว", "https://www.saitiew.com/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%B1%E0%B8%A2%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5/"]},
+    {"name": "TONE CAFÉ อุทัยธานี", "kinds": ["cafe"], "hours": "8.30–16.30 น.", "closedDays": [2], "source": ["GangTravel", "https://gangtravel.com/106718"]},
+    {"name": "เจ๊โหนกก๋วยเตี๋ยวไก่ อุทัยธานี", "kinds": ["lunch"], "hours": "9.30–15.00 น.", "source": ["GangTravel", "https://gangtravel.com/78757"]},
+    {"name": "ร้านป้าสำราญ อุทัยธานี", "kinds": ["lunch", "dinner"], "hours": "10.00–19.00 น.", "source": ["ชิลไปไหน", "https://chillpainai.com/scoop/16049"]},
+    {"name": "เจ๊ดาปลาลวก อุทัยธานี", "kinds": ["dinner"], "hours": "16.30–21.00 น.", "source": ["ประชาสัมพันธ์จังหวัด", "https://uthaithani.prd.go.th/th/content/category/detail/id/272/iid/445037"]} ],
+  "อุดรธานี": [
+    {"name": "วีที แหนมเนือง อุดรธานี", "kinds": ["lunch", "dinner"], "hours": "9.00–20.30 น.", "note": "บางเว็บบอกเปิดตั้งแต่ 6.00 น.", "source": ["GangTravel", "https://gangtravel.com/16832"]},
+    {"name": "ครัวคุณนิด อุดรธานี", "kinds": ["lunch", "dinner"], "hours": "10.00–20.00 น.", "source": ["MICHELIN Guide", "https://guide.michelin.com/us/en/udon-thani-region/udon-thani/restaurant/krua-khun-nid"]},
+    {"name": "Option Coffee Bar อุดรธานี", "kinds": ["cafe"], "hours": "8.00–17.00 น.", "note": "บางเว็บบอกถึง 18.00 น.", "source": ["สายเที่ยว", "https://www.saitiew.com/%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%9F%E0%B9%88%E0%B8%AD%E0%B8%B8%E0%B8%94%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5/"]},
+    {"name": "The Good Days Cafe อุดรธานี", "kinds": ["cafe"], "hours": "7.30–18.00 น.", "source": ["สายเที่ยว", "https://www.saitiew.com/%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%9F%E0%B9%88%E0%B8%AD%E0%B8%B8%E0%B8%94%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5/"]},
+    {"name": "จุด 3 จุด อุดรธานี", "kinds": ["cafe"], "hours": "10.00–22.00 น.", "closedDays": [3], "source": ["สายเที่ยว", "https://www.saitiew.com/%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%9F%E0%B9%88%E0%B8%AD%E0%B8%B8%E0%B8%94%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5/"]} ]
+}

@@ -2034,7 +2034,7 @@
     ]
    ]
   },
-  "ทะเลบัวแดง หนองหานกุมภวาปี": {
+  "ทะเลบัวแดง หนองหานกุมภวาปี": {"open": [[360, 630]], "arriveBy": 420, 
    "closed": "เปิดทุกวัน แต่บัวบานราว ธ.ค. ถึง ก.พ.",
    "hours": "6.00–17.00 น. ดอกเริ่มหุบราว 10.30 น.",
    "entry": "เข้าฟรี เรือเล็ก 2 คน 300 บาท เรือใหญ่ 6 คน 500 บาท",
@@ -2531,6 +2531,15 @@
      "https://www.lovethailand.org/travel/en/47-Nong-Bua-Lamphu/3227-Phu-Kao-Phu-Phan-Kham-National-Park.html"
     ]
    ]
+  },
+    "วัดอุโปสถาราม": {"closed": "เปิดทุกวัน (เว็บหนึ่งบอกปิดวันเสาร์)", "hours": "8.30–16.00 น. (บางเว็บบอก 6.00–18.00 น.)", "entry": "ฟรี", "tip": "ริมแม่น้ำ ข้ามสะพานไปตลาดเทศบาลได้", "sources": [["Museum Thailand", "https://www.museumthailand.com/th/museum/Wat-Ubosatharam"], ["LoveUthai", "https://loveuthai.com/place/FC1D2A35"]]},
+    "วัดถ้ำเขาวง": {"closed": "เปิดทุกวัน", "hours": "8.00–16.30 น. (บางเว็บบอกถึง 18.00 น.)", "entry": "ฟรี", "tip": "ไกลจากตัวเมืองราว 90 กม. ไปคู่กับต้นไม้ยักษ์ได้", "sources": [["Thai Holiday Guide", "https://www.thaiholidayguide.com/attraction/wat-tham-khao-wong/"], ["Trip.com", "https://th.trip.com/moments/theme/poi-wat-tham-khao-wong-62067130-guides-993135/"]]},
+    "ต้นไม้ยักษ์ บ้านสะนำ": {"closed": "เปิดทุกวัน", "hours": "ตลอด 24 ชั่วโมง ไปตอนกลางวัน", "entry": "ฟรี", "tip": "ตลาดชุมชนหน้าทางเข้ามีเฉพาะเสาร์กับอาทิตย์", "sources": [["Love Thailand", "https://www.lovethailand.org/travel/de/36-อุทัยธานี/5963-ต้นจำปียักษ์.html"], ["Trip.com", "https://th.trip.com/moments/theme/poi-the-giant-tree-137780923-guides-993135/"]]},
+    "ตลาดซาวไฮ่": {"closed": "เปิดเฉพาะเสาร์กับอาทิตย์ (บางเว็บบอกเปิดเพิ่มช่วงวันหยุดยาว)", "closedDays": [1, 2, 3, 4, 5], "hours": "9.00–16.00 น. (บางเว็บบอกเริ่ม 8.00 น.)", "entry": null, "tip": "อยู่ใกล้ต้นไม้ยักษ์", "sources": [["Trip.com", "https://th.trip.com/moments/detail/uthai-thani-1447066-10158678/"], ["Wongnai", "https://www.wongnai.com/reviews/92960b7a76ad488db8320a3e70fc8636"]]},
+    "วัดป่าภูก้อน": {"closed": "เปิดทุกวัน", "hours": "8.30–17.00 น. (ประตูวัดเปิดเช้ากว่านั้น)", "entry": "เข้าฟรี รถขึ้นเขาคนละ 20 บาท (เว็บเดียวบอก)", "tip": "ขับจากตัวเมืองราว 2 ชม. ช่วงท้ายเป็นทางขึ้นเขา", "sources": [["KTC", "https://www.ktc.co.th/article/travel-stories/thailand/th/destinations-udonthani"], ["Rome2Rio", "https://www.rome2rio.com/s/Udon-Thani/Wat-Pa-Phu-Kon"], ["TrueID", "https://travel.trueid.net/detail/X2AynrajQwp2"]]},
+    "ศูนย์วัฒนธรรมไทย-จีน อุดรธานี": {"closed": "เปิดทุกวัน", "hours": "9.00–18.00 น. (บางเว็บบอกถึง 16.00 น.)", "open": [[540, 960]], "entry": "ฟรี", "tip": "ติดศาลเจ้าปู่-ย่า ไปก่อน 16.00 น. จะปลอดภัยกว่า", "sources": [["KTC", "https://www.ktc.co.th/article/travel-stories/thailand/th/destinations-udonthani"], ["Visit Thailand Today", "https://www.visitthailandtoday.com/temples-culture/udon-thani/thai-chinese-cultural-center"]]},
+    "พิพิธภัณฑ์เมืองอุดรธานี": {"closed": "ปิดวันจันทร์และวันหยุดนักขัตฤกษ์", "closedDays": [1], "hours": "9.00–11.30 น. และ 13.00–16.00 น. (เว็บเทศบาลบอก 9.00–16.00 น. ไม่พักเที่ยง)", "entry": "ฟรี", "closedSpans": [["01-01", "01-01"], ["04-06", "04-06"], ["04-13", "04-13"], ["04-14", "04-14"], ["04-15", "04-15"], ["05-04", "05-04"], ["06-03", "06-03"], ["07-28", "07-28"], ["08-12", "08-12"], ["10-13", "10-13"], ["10-23", "10-23"], ["12-05", "12-05"], ["12-10", "12-10"], ["12-31", "12-31"]], "tip": "แอปกันวันหยุดราชการที่วันที่ตายตัวให้แล้ว วันพระใหญ่และวันหยุดชดเชยให้โทรถามก่อน", "sources": [["เทศบาลนครอุดรธานี", "https://www.udoncity.go.th/frontend/web/content-web/view?id=NjExNw%3D%3D&sub_menu_id=MTE5"], ["KTC", "https://www.ktc.co.th/article/travel-stories/thailand/th/destinations-udonthani"]]},
+    "ยูดีทาวน์": {"closed": "เปิดทุกวัน", "hours": "10.00–22.00 น. ตลาดกลางคืนเริ่มราว 16.00–17.00 น.", "entry": null, "tip": "อยู่ใกล้สถานีรถไฟอุดรธานี", "sources": [["Expat Exchange", "https://www.expatexchange.com/ctryguide/22881/108/Thailand/Living-in-Udon-Thani-Best-Markets-in-Udon-Thani"], ["Fun Bar Udon มี.ค. 2026", "https://funbarudon.com/news/2026-03-07/Things-to-Do-in-Udon-Thani-at-Night-2026.php"]]},
+    "มหกรรมพืชสวนโลก อุดรธานี": {"closed": "เปิดทุกวัน จัดถึง 14 มี.ค. 2570 เท่านั้น", "closedSpans": [["2000-01-01", "2026-10-31"], ["2027-03-15", "2099-12-31"]], "hours": "8.00–20.00 น.", "entry": "199 บาท อายุไม่เกิน 15 ปีและ 60 ปีขึ้นไปฟรี", "tip": "พื้นที่กว่า 1,000 ไร่ มีรถรางฟรีในงาน", "sources": [["TAT Newsroom พ.ย. 2026", "https://www.tatnews.org/2026/11/udon-thani-world-horticultural-expo-2026-showcases-global-gardens-and-isan-culture/"], ["Udon Trails", "https://udontrails.com/en/expo/getting-there/"], ["ฐานเศรษฐกิจ", "https://www.thansettakij.com/business/tourism/672712"]]}
   }
- }
 }

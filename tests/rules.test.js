@@ -196,9 +196,9 @@ describe('เลี่ยงวันปิด', () => {
   test('ข้อความ "ปิดวันจันทร์" มี closedDays ตรงกัน และปิดบางร้านไม่ถูกกัน', () => {
     for (const p of DEST.flatMap(d => d.places)) expect(p.closedDays).toEqual(p.closed === 'ปิดวันจันทร์' ? [1] : undefined);
   });
-  test('ทุกที่ เริ่มทริปได้ทั้ง 7 วัน ไม่มีแผนไหนวางตรงวันปิด', () => {
-    let reserved = 0;
-    for (const d of DEST) for (let s = 8; s <= 14; s++) for (const len of [1, 2, 3, 4]) {
+  let reserved = 0;
+  test.each([8, 9, 10, 11, 12, 13, 14])('ทุกที่ เริ่มทริปวันที่ %i ไม่มีแผนไหนวางตรงวันปิด', s => {
+    for (const d of DEST) for (const len of [1, 2, 3, 4]) {
       const iso = n => `2027-02-${String(n).padStart(2, '0')}`;
       const p = makePlan(d, { ...Q, startDate: iso(s), endDate: iso(s + len) });
       for (const t of p.items) {
@@ -206,8 +206,8 @@ describe('เลี่ยงวันปิด', () => {
         else if (t.reason === 'closed') { reserved++; expect(placeOf(d, t).closedDays).toBeDefined(); }
       }
     }
-    expect(reserved).toBeGreaterThan(0);
   });
+  test('มีบางที่ต้องสำรองเพราะวันปิดจริง', () => expect(reserved).toBeGreaterThan(0));
   test('ย้ายไปตรงวันปิด เตือนแต่ไม่ห้าม', () => {
     const d = by('ไถจง'), p = makePlan(d, Q), i = d.places.findIndex(x => x.closedDays); // จันทร์ 15 ก.พ. = วันที่ 4
     const v = dayPlan(moveItem(p, i, 3 - p.items[i].day), d, 3);

@@ -11,7 +11,8 @@ const itemsOf = (plan, d) => plan.items.filter(t => t.day === d && t.status === 
 // วันปิด: closedDays คือวันที่ปิดทั้งแห่ง (0 = อาทิตย์) ปิดแค่บางร้านหรือไม่พบข้อมูลจะไม่มีค่านี้ จึงไม่กัน
 // closedSpans คือช่วงที่ปิดยาว 'MM-DD' = ทุกปี 'YYYY-MM-DD' = ครั้งเดียว
 const onDate = (plan, d) => addDays(plan.query.startDate, d);
-const inSpan = (place, date) => !!place.closedSpans?.some(([from, to]) => { const x = date.slice(-from.length); return x >= from && x <= to; });
+const spanOn = (place, date) => place.closedSpans?.find(([from, to]) => { const x = date.slice(-from.length); return x >= from && x <= to; });
+const inSpan = (place, date) => !!spanOn(place, date);
 export const isClosed = (plan, place, d) => inSpan(place, onDate(plan, d)) || !!place.closedDays?.includes(weekday(onDate(plan, d)));
 
 // ถึงปลายทางและออกจากปลายทางกี่โมง นับจากเที่ยงคืนวันแรก
@@ -25,14 +26,15 @@ export function dayPlan(plan, dest, d) {
   const { order, day, timing } = arrangeDay(found, w);
   const items = order.map(i => listed[i]), places = order.map(i => found[i]);
   const closed = places.filter(p => isClosed(plan, p, d))
-    .map(p => (inSpan(p, onDate(plan, d)) ? `${p.name} ปิดยาวช่วงนี้ ข้ามไปก่อน` : `${p.name} ปิดวัน${weekdayName(weekday(onDate(plan, d)))} ย้ายไปวันอื่นหรือข้าม`));
+    .map(p => { const span = spanOn(p, onDate(plan, d)); return span ? (span[0] === span[1] ? `${p.name} ปิดวันหยุดราชการ ย้ายไปวันอื่นหรือข้าม` : `${p.name} ปิดยาวช่วงนี้ ข้ามไปก่อน`) : `${p.name} ปิดวัน${weekdayName(weekday(onDate(plan, d)))} ย้ายไปวันอื่นหรือข้าม`; });
   return { items, places, day, window: w, timing, free: freeSlots(day, w), problems: [...closed, ...timing] };
 }
 
-// วันหนึ่งดีแค่ไหน ยิ่งน้อยยิ่งดี: อยากได้วันละ 2-3 แห่ง หรือแห่งเดียวที่ใช้เวลาเกินครึ่งวัน
+// วันหนึ่งดีแค่ไหน ยิ่งน้อยยิ่งดี: อยากได้วันละ 2-3 แห่ง หรือแห่งเดียวที่ใช้เวลาเกินครึ่งวัน และขับรถน้อย
 function dayCost(places, w, r) {
   const room = lastMinute(w) - w.start, used = r.day.back - r.day.stops[0].depart - waiting(r.day), n = places.length;
-  return (n === 1 && used < room / 2 ? 3 : 0) + (n > 3 ? 1 : 0) + r.score / 120;
+  const driving = r.day.stops.reduce((sum, s) => sum + (s.drive ?? 0), 0);
+  return (n === 1 && used < room / 2 && room - used > 120 ? 3 : 0) + (n > 3 ? 1 : 0) + r.score / 120 + driving / 100;
 }
 
 // รวมที่เที่ยวเป็นวันละ 2-3 แห่ง ไม่ลงวันปิด วันว่างไปอยู่ท้ายทริป ใส่ไม่ลงเป็นที่สำรอง
@@ -44,10 +46,15 @@ export function makePlan(dest, query, old = null) {
   const ids = [...places.keys()].filter(i => !skipped(i)), full = (1 << ids.length) - 1;
   const pick = mask => ids.filter((_, k) => mask & (1 << k));
   const times = tripTimes(plan, dest);
+  // ย่านไกล (zone) ไปให้ครบในวันเดียว แยกวันเท่ากับขับซ้ำ
+  const zones = ids.map(i => places[i].zone).filter(Boolean);
+  const split = list => new Set(list.map(p => p.zone).filter(z => z && list.filter(p => p.zone === z).length < zones.filter(x => x === z).length)).size * 2;
   const memo = new Map(); // วันกลางทริปเวลาเท่ากัน คิดครั้งเดียว
   const arrange = (mask, d) => {
     const [arrive, back] = times, key = `${mask}/${Math.max(0, arrive - d * 1440)}/${Math.min(back - d * 1440, 1500)}`;
-    if (!memo.has(key)) { const list = pick(mask).map(i => places[i]), w = windowOf(times, d, list), r = arrangeDay(list, w); memo.set(key, { ok: !r.timing.length, cost: r.timing.length ? Infinity : dayCost(list, w, r) }); }
+    // ตัดที่ออกหนึ่งแห่งแล้วยังไม่ลงตัว ชุดเต็มก็ไม่ลงตัว (เว้นตลาดกลางคืน เพราะทำให้กลับดึกได้)
+    if (!memo.has(key) && ids.some((i, k) => mask & (1 << k) && mask !== 1 << k && !places[i].nightMarket && !arrange(mask & ~(1 << k), d).ok)) memo.set(key, { ok: false, cost: Infinity });
+    if (!memo.has(key)) { const list = pick(mask).map(i => places[i]), w = windowOf(times, d, list), r = arrangeDay(list, w); memo.set(key, { ok: !r.timing.length, cost: r.timing.length ? Infinity : dayCost(list, w, r) + split(list) }); }
     return memo.get(key);
   };
   const groups = [];
