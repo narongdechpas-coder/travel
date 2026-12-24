@@ -61,8 +61,8 @@ export async function takeQuota(store, sku, now = Date.now()) {
 
 // เงินค่า AI เป็นดอลลาร์ต่อเดือน กันวงเงินไว้ก่อนเรียก เสร็จแล้วปรับเป็นค่าจริงด้วย settle(ค่าจริง)
 // ไม่ได้ settle (เช่น หมดเวลารอ) จะนับเต็มวงเงินที่กันไว้ เพราะอาจถูกคิดเงินไปแล้ว
-export async function holdMoney(store, now = Date.now()) {
-  const key = `usage/${monthOf(now)}/ai`, { capUsd: cap, holdUsd: hold } = AI;
+export async function holdMoney(store, hold = AI.holdUsd, now = Date.now()) {
+  const key = `usage/${monthOf(now)}/ai`, { capUsd: cap } = AI;
   let used;
   const read = old => {
     const { usd = 0, count = 0 } = old ?? {};

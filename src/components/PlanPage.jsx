@@ -10,6 +10,7 @@ import { idleAt } from '../lib/route.js';
 import { BUS_URL, cafeNearUrl, dayRouteUrl, eatInUrl, eatNearUrl, navigateUrl, transitUrl } from '../lib/maps.js';
 import { FlightPrice } from './Flight.jsx';
 import Adjust from './Adjust.jsx';
+import Check from './Check.jsx';
 import Pic from './Pic.jsx';
 import { PlaceInfo } from './PlaceInfo.jsx';
 
@@ -57,6 +58,8 @@ export default function PlanPage({ plan, setPlan, dest, tab, setTab, today }) {
           ? <Overview {...{ plan, dest, n, change, openTab, setPlan, today }} />
           : <Day key={tab} {...{ plan, dest, n, change, editing, setEditing }} d={tab} isToday={tab === now} />}
       </div>
+
+      <div hidden={tab >= 0}><Check {...{ plan, dest, change, today }} /></div>
 
       {undo && <div className="toast" role="status"><span>{undo.text}</span>
         <button onClick={() => { setPlan(undo.plan); setUndo(null); }}>ย้อนกลับ</button></div>}

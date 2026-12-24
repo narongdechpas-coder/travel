@@ -13,5 +13,8 @@ export const loadPlan = destinations => {
   const has = new Set(p.items.map(t => t.place)), day = Math.min(1, tripDays(p.query) - 1);
   return { ...p, items: [...p.items, ...[...dest.places.keys()].filter(i => !has.has(i)).map(place => ({ place, day, status: 'reserve', reason: 'new' }))] };
 };
+// ผลเช็กข้อมูลล่าสุดของทริปนี้
+export const saveChecks = checks => save('pnd.checks', checks);
+export const loadChecks = () => load('pnd.checks') ?? {};
 export const saveForm = form => save('pnd.form', form);
 export const loadForm = () => load('pnd.form');

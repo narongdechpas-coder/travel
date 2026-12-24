@@ -31,6 +31,7 @@
 | `src/lib/api.js` | รับคำขอ `/api` ฝั่ง server ใช้ผ่าน `netlify/functions` |
 | `src/lib/guard.js` | รหัสผ่าน และ L12 ตัวนับการค้นต่อเดือนใน Netlify Blobs เพดานอยู่ที่ `CAPS` ใน `src/config.js` |
 | `src/lib/ai.js` | เรียก Claude API ฝั่ง server เพดานเงินต่อเดือนอยู่ที่ `AI` ใน `src/config.js` key อยู่ใน environment variable `ANTHROPIC_API_KEY` |
+| `src/lib/check.js`, `src/lib/checklist.js` | ปุ่มเช็กข้อมูลล่าสุดก่อนไป AI ค้นเว็บทีละแห่ง ใช้ได้เฉพาะคำตอบที่ลิงก์อยู่ในผลค้นจริง |
 | `src/lib/adjust.js` | เอาการแก้ที่ AI เสนอมาใส่แผน และถอนข้อที่ทำให้เวลาไม่พอหรือตรงวันปิด |
 | `src/lib/flightSearch.js` | ค้นเที่ยวบิน |
 | `src/data/photos.json` | รูปสถานที่จาก Wikimedia Commons พร้อมชื่อผู้ถ่ายและ license ไฟล์อยู่ใน `public/photos` |

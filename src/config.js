@@ -70,4 +70,7 @@ export const CAPS = { live: 1000 };
 // Claude API: เพดานเงินต่อเดือน (แจ็คยืนยัน 24 ธ.ค. 2026) และวงเงินที่กันไว้ก่อนเรียกแต่ละครั้ง
 // price = ดอลลาร์ต่อ 1 ล้าน token ถ้าโมเดลสำรองตอบแทน คิดราคาสูงกว่าไว้ก่อน
 export const AI = { model: 'claude-opus-5-6', capUsd: 5, holdUsd: 0.2, maxTokens: 4000, timeoutMs: 45000, textMax: 200,
-  price: { in: 4, out: 20 }, otherPrice: { in: 5, out: 25 } };
+  price: { in: 4, out: 20 }, otherPrice: { in: 5, out: 25 }, searchUsd: 0.01,
+  // เช็กข้อมูลล่าสุด: ทีละแห่ง ค้นเว็บไม่เกิน searches ครั้ง ทำพร้อมกัน parallel แห่ง
+  check: { holdUsd: 0.3, searches: 2, timeoutMs: 50000, parallel: 3 } };
+export const BAHT_PER_USD = 34; // ใช้แปลงค่า AI ให้ดูคร่าวๆ

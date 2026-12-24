@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AI } from '../config.js';
 import { applyMoves, askBody } from '../lib/adjust.js';
+import { SAY } from '../lib/aiErrors.js';
 
-const SAY = {
-  nokey: 'ยังไม่ได้ใส่ ANTHROPIC_API_KEY ใน Netlify', key: 'Claude ไม่รับ key นี้ ตรวจ ANTHROPIC_API_KEY ใน Netlify',
-  quota: `ใช้ AI ครบ ${AI.capUsd} ดอลลาร์ของเดือนนี้แล้ว แก้เองที่ปุ่ม "แก้แผน" ของแต่ละวันได้`, busy: 'Claude มีคนใช้เยอะ รอสักครู่แล้วลองใหม่',
-  store: 'ตัวนับเงินใช้ไม่ได้ชั่วคราว จึงยังไม่เรียก AI ลองใหม่อีกครั้ง',
-};
 const EXAMPLES = ['ขอเดินน้อยลง', 'วันแรกขอสบายๆ'];
 
 // พิมพ์บอกให้ปรับแผน AI เสนอ โค้ดเป็นคนใส่แผน

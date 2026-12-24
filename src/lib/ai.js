@@ -27,7 +27,7 @@ const SCHEMA = {
   },
 };
 
-const isDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
+export const isDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
 const isMinute = m => Number.isInteger(m) && Math.abs(m) <= DAYS_MAX * 1440;
 // คืน { dest, n, ... } หรือ null ชื่อและรายละเอียดสถานที่ใช้ของ server เสมอ
 function check(b) {
@@ -64,51 +64,57 @@ export function costOf({ model, usage }) {
     const p = (u.model ?? model) === AI.model ? AI.price : AI.otherPrice;
     const input = (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) * 2;
     return sum + (input * p.in + (u.output_tokens ?? 0) * p.out) / 1e6;
-  }, 0);
+  }, (usage.server_tool_use?.web_search_requests ?? 0) * AI.searchUsd);
 }
 
 // baseURL ระบุตรงๆ ให้ใช้บัญชี Claude ของเจ้าของเท่านั้น ไม่ไปหักเครดิต Netlify AI Gateway
-const ask = (key, content) => new Anthropic({ apiKey: key, baseURL: 'https://api.anthropic.com', maxRetries: 0, timeout: AI.timeoutMs })
+export const ask = (key, content, { system, schema, tools, timeout = AI.timeoutMs }) => new Anthropic({ apiKey: key, baseURL: 'https://api.anthropic.com', maxRetries: 0, timeout })
   .beta.messages.create({
     model: AI.model, max_tokens: AI.maxTokens, thinking: { type: 'adaptive' },
     betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-    output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
-    system: SYSTEM, messages: [{ role: 'user', content }],
+    output_config: { effort: 'low', format: { type: 'json_schema', schema } },
+    system, messages: [{ role: 'user', content }], ...(tools && { tools }),
   });
 
-function parse(res, { items, n }) {
+export function answerOf(res) {
   if (res.stop_reason !== 'end_turn') throw new Error(`หยุดเพราะ ${res.stop_reason}`);
-  const out = JSON.parse(res.content.findLast(c => c.type === 'text').text), known = new Set(items.map(t => t.place));
+  return JSON.parse(res.content.findLast(c => c.type === 'text').text);
+}
+function parse(res, { items, n }) {
+  const out = answerOf(res), known = new Set(items.map(t => t.place));
   const ok = m => known.has(m.place) && (m.action === 'skip' || (m.action === 'move' && m.day >= 1 && m.day <= n));
   return { reply: String(out.reply), moves: out.moves.filter(ok).map(m => ({ ...m, day: m.day - 1 })) };
 }
 
 // ลำดับ: รหัสผ่าน > ตรวจค่าที่ส่งมา > กันวงเงิน > เรียก Claude > ปรับเป็นค่าจริง
-export async function handleAdjust(req, { password, key, store }, call = ask) {
+// job = { check, prompt, parse, options, holdUsd } ของงาน AI แต่ละแบบ
+export async function handleAi(req, { password, key, store }, job, call = ask) {
   const no = denied(req, password);
   if (no) return no;
   if (req.method !== 'POST') return reply({ error: 'method' }, 405);
   if (!key) return reply({ error: 'nokey' }, 503);
-  const input = check(await req.json().catch(() => null));
+  const input = job.check(await req.json().catch(() => null));
   if (!input) return reply({ error: 'input' }, 400);
   let money;
-  try { money = await holdMoney(store()); } catch (e) {
+  try { money = await holdMoney(store(), job.holdUsd); } catch (e) {
     console.error('money', e.message);
     return reply({ error: 'store' }, 503);
   }
   if (!money.ok) return reply({ error: 'quota' }, 429);
   const settle = usd => money.settle(usd).catch(e => console.error('settle', e.message)); // ปรับไม่ได้ก็นับเต็มวงเงินไว้
   let res;
-  try { res = await call(key, promptOf(input)); } catch (e) {
+  try { res = await call(key, job.prompt(input), job.options); } catch (e) {
     console.error('claude', e.status ?? '', e.type ?? e.name);
     if (e.status) await settle(0); // Claude ตอบว่าไม่รับคำขอ จึงไม่คิดเงิน
-    const error = [401, 403].includes(e.status) ? 'key' : [429, 529].includes(e.status) ? 'busy' : 'source';
+    const error = [401, 403].includes(e.status) ? 'key' : [429, 529].includes(e.status) ? 'busy' : e.status === 400 && /web.?search/i.test(e.message) ? 'nosearch' : 'source';
     return reply({ error }, 502);
   }
   const usd = costOf(res);
   await settle(usd);
-  try { return reply({ ...parse(res, input), usd }); } catch (e) {
+  try { return reply({ ...job.parse(res, input), usd }); } catch (e) {
     console.error('answer', e.message);
-    return reply({ error: 'source' }, 502);
+    return reply({ error: 'source', usd }, 502);
   }
 }
+const ADJUST = { check, prompt: promptOf, parse, options: { system: SYSTEM, schema: SCHEMA } };
+export const handleAdjust = (req, env, call) => handleAi(req, env, ADJUST, call);
